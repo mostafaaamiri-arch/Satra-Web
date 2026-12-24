@@ -7,7 +7,7 @@
 :root{--n:#142b4a;--b:#2563a6;--bg:#f2f5f9;--l:#e1e7ef;--m:#718096;--g:#16865b;--r:#bd3948}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#182638;font:14px Tahoma,Arial;padding-bottom:75px}header{background:var(--n);color:white;padding:16px;display:flex;justify-content:space-between}header b{font-size:21px}main{max-width:720px;margin:auto;padding:13px}.card{background:white;border:1px solid var(--l);border-radius:14px;padding:15px;margin-bottom:12px}h2{font-size:17px;margin:0 0 13px}label{display:block;color:#526174;margin:11px 0 6px}input,textarea,select{width:100%;padding:11px;border:1px solid var(--l);border-radius:9px;background:white;font:inherit}textarea{min-height:80px}button{font:inherit;border:0;border-radius:9px;padding:10px 13px;cursor:pointer}.primary{background:var(--b);color:white}.secondary{background:#edf2f7;color:#26384d}.success{background:#e7f6ed;color:var(--g)}.danger{background:#fff0f1;color:var(--r)}.full{width:100%;margin-top:12px}.hidden{display:none!important}.muted{color:var(--m);font-size:12px}.msg{padding:10px;border-radius:8px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4ff}.err{background:#fff0f1;color:var(--r)}.ok{background:#e7f6ed;color:var(--g)}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat,.item{background:#f5f7fa;padding:12px;border-radius:10px;margin:8px 0}.stat strong{display:block;font-size:22px;color:var(--n)}.item p{white-space:pre-wrap;line-height:1.7}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:12px}nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--l);display:grid;grid-template-columns:repeat(4,1fr);padding:7px;z-index:5}nav button{background:transparent;color:var(--m);font-size:12px}nav button.active{color:var(--b);font-weight:bold}.auth{max-width:430px;margin:28px auto}.switch{display:flex;gap:8px}.switch button{flex:1}.modal{position:fixed;inset:0;background:#0008;z-index:10;display:flex;align-items:center;justify-content:center;padding:12px}.modalbox{background:white;width:100%;max-width:600px;max-height:90vh;overflow:auto;border-radius:15px;padding:16px}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </head><body>
 <header><div><b>ساترا</b><br><small>مدیریت تعهدات و یادداشت‌ها</small></div><small id="userLabel"></small></header>
 <main>
@@ -66,10 +66,29 @@ function renderNotes(){$('noteList').innerHTML=tasks.length?tasks.map(n=>`<div c
 function editNote(id){let n=tasks.find(x=>x.id===id);if(!n)return;$('noteId').value=n.id;$('noteTitle').value=n.title||'';$('noteCategory').value=n.category||'عمومی';$('noteContent').value=n.content||'';$('noteStatus').value=n.status||'open';$('noteDate').value=n.due_at?new Date(n.due_at).toISOString().slice(0,10):'';showPage('notes');window.scrollTo(0,0)}
 async function deleteNote(id){if(!confirm('یادداشت حذف شود؟'))return;let {error}=await db.from('personal_tasks').delete().eq('id',id).eq('user_id',user.id);if(error)alert(error.message);else await loadTasks()}
 function renderHome(){let done=jobs.filter(j=>j.status==='completed').length,pending=jobs.filter(j=>j.response_text&&j.review_status==='pending').length;$('today').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{dateStyle:'full'}).format(new Date());$('sTotal').textContent=jobs.length;$('sOpen').textContent=jobs.length-done;$('sDone').textContent=done;$('sPending').textContent=pending;$('homeJobs').innerHTML=jobs.slice(0,4).map(j=>`<div class="item">${esc(j.title)} · ${status(j.status)} <button data-job="${j.id}">بازکردن</button></div>`).join('')||'تعهدی نیست';$('homeNotes').innerHTML=tasks.slice(0,4).map(n=>`<div class="item">${esc(n.title)}</div>`).join('')||'یادداشتی نیست'}
-function init(){ $('loginTab').onclick=()=>authMode('login');$('signupTab').onclick=()=>authMode('signup');$('authButton').onclick=authenticate;$('createJobBtn').onclick=createJob;$('refreshBtn').onclick=()=>refreshAll().catch(e=>alert(e.message));$('saveNoteBtn').onclick=saveNote;$('clearNoteBtn').onclick=clearNote;$('logoutBtn').onclick=logout;$('closeDetailBtn').onclick=()=>$('detailModal').classList.add('hidden');
+function loadSupabaseLibrary(){
+ return new Promise(resolve=>{
+  if(window.supabase&&window.supabase.createClient){resolve(true);return}
+  const sources=[
+   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
+   'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'
+  ];
+  let i=0;
+  const next=()=>{
+   if(window.supabase&&window.supabase.createClient){resolve(true);return}
+   if(i>=sources.length){resolve(false);return}
+   const script=document.createElement('script');script.src=sources[i++];script.async=true;
+   script.onload=()=>{if(window.supabase&&window.supabase.createClient)resolve(true);else next()};
+   script.onerror=next;
+   document.head.appendChild(script);
+  };
+  next();
+ });
+}
+async function init(){ $('loginTab').onclick=()=>authMode('login');$('signupTab').onclick=()=>authMode('signup');$('authButton').onclick=authenticate;$('createJobBtn').onclick=createJob;$('refreshBtn').onclick=()=>refreshAll().catch(e=>alert(e.message));$('saveNoteBtn').onclick=saveNote;$('clearNoteBtn').onclick=clearNote;$('logoutBtn').onclick=logout;$('closeDetailBtn').onclick=()=>$('detailModal').classList.add('hidden');
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 document.addEventListener('click',e=>{let j=e.target.closest('[data-job]');if(j){openDetail(j.dataset.job);return}let a=e.target.closest('[data-edit]');if(a){editNote(a.dataset.edit);return}let d=e.target.closest('[data-del]');if(d)deleteNote(d.dataset.del)});
-if(!window.supabase||!window.supabase.createClient){fatal('کتابخانه Supabase بارگذاری نشده است. دکمه تغییر حالت ورود/ثبت‌نام باید کار کند؛ برای ورود، دسترسی به cdn.jsdelivr.net لازم است.');return}
+const libraryReady=await loadSupabaseLibrary();if(!libraryReady){fatal('کتابخانه اتصال از دو منبع دریافت نشد. اینترنت یا دسترسی به CDNها را بررسی کن.');return}
 try{db=window.supabase.createClient(URL,KEY)}catch(e){fatal('راه‌اندازی اتصال ناموفق: '+e.message);return}
 db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){$('appBox').classList.add('hidden');$('nav').classList.add('hidden');$('authBox').classList.remove('hidden')}});
 db.auth.getSession().then(({data,error})=>{if(error)fatal(error.message);else if(data.session)boot(data.session.user)}).catch(e=>fatal(e.message))}
