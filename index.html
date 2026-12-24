@@ -1,152 +1,79 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#142b4a">
-<title>ساترا</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142b4a"><title>ساترا</title>
 <style>
-:root{--navy:#142b4a;--blue:#2563a6;--bg:#f2f5f9;--line:#e1e7ef;--muted:#718096;--green:#16865b;--red:#bd3948;--orange:#a96c12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#182638;font:14px Tahoma,Arial,sans-serif;padding-bottom:82px}
-header{background:var(--navy);color:white;padding:16px;display:flex;justify-content:space-between;align-items:center}
-header b{font-size:21px}header small{color:#d1dbea}main{max-width:720px;margin:auto;padding:13px}
-.card{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 2px 9px #132b4510}
-h2{font-size:17px;margin:0 0 13px}h3{font-size:15px;margin:0 0 8px}
-label{display:block;color:#526174;margin:11px 0 6px}
-input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;font:inherit;color:#182638}
-textarea{min-height:82px;resize:vertical}button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:10px 13px}
-.primary{background:var(--blue);color:white}.secondary{background:#edf2f7;color:#26384d}.success{background:#e7f6ed;color:var(--green)}.danger{background:#fff0f1;color:var(--red)}.warning{background:#fff5e5;color:var(--orange)}
-.full{width:100%;margin-top:12px}.hidden{display:none!important}.muted{color:var(--muted);font-size:12px}.msg{padding:10px;border-radius:8px;margin-top:10px;background:#edf4ff}.err{background:#fff0f1;color:var(--red)}.ok{background:#e7f6ed;color:var(--green)}
-.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#f4f7fb;padding:13px;border-radius:10px}.stat strong{display:block;font-size:23px;margin-top:7px;color:var(--navy)}
-.item{background:white;border:1px solid var(--line);border-radius:11px;padding:12px;margin:9px 0}.item p{white-space:pre-wrap;line-height:1.8;margin:8px 0}.itemhead{display:flex;justify-content:space-between;gap:8px;align-items:center}.tag{display:inline-block;background:#edf2f8;padding:5px 8px;border-radius:7px;font-size:11px}.tag.green{background:#e7f6ed;color:var(--green)}.tag.red{background:#fff0f1;color:var(--red)}.tag.orange{background:#fff5e5;color:var(--orange)}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:12px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:7px 3px max(7px,env(safe-area-inset-bottom));z-index:5}
-nav button{background:transparent;color:var(--muted);font-size:11px;padding:5px}nav button span{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:var(--blue);font-weight:bold}
-.auth{max-width:430px;margin:28px auto}.authswitch{display:flex;gap:8px;margin-bottom:12px}.authswitch button{flex:1}
-.modal{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}.modalbox{background:white;width:100%;max-width:600px;max-height:90vh;overflow:auto;border-radius:15px;padding:16px}
-.calendarbox{max-width:370px}.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calhead button{background:#edf2f8}.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.calgrid div{padding:9px 0;border-radius:8px}.weekday{font-size:11px;color:var(--muted)}.day{cursor:pointer}.day:hover{background:#edf4ff}.day.selected{background:var(--blue);color:white}.day.other{color:#c3cad3}
+:root{--n:#142b4a;--b:#2563a6;--bg:#f2f5f9;--l:#e1e7ef;--m:#718096;--g:#16865b;--r:#bd3948}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#182638;font:14px Tahoma,Arial;padding-bottom:75px}header{background:var(--n);color:white;padding:16px;display:flex;justify-content:space-between}header b{font-size:21px}main{max-width:720px;margin:auto;padding:13px}.card{background:white;border:1px solid var(--l);border-radius:14px;padding:15px;margin-bottom:12px}h2{font-size:17px;margin:0 0 13px}label{display:block;color:#526174;margin:11px 0 6px}input,textarea,select{width:100%;padding:11px;border:1px solid var(--l);border-radius:9px;background:white;font:inherit}textarea{min-height:80px}button{font:inherit;border:0;border-radius:9px;padding:10px 13px;cursor:pointer}.primary{background:var(--b);color:white}.secondary{background:#edf2f7;color:#26384d}.success{background:#e7f6ed;color:var(--g)}.danger{background:#fff0f1;color:var(--r)}.full{width:100%;margin-top:12px}.hidden{display:none!important}.muted{color:var(--m);font-size:12px}.msg{padding:10px;border-radius:8px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4ff}.err{background:#fff0f1;color:var(--r)}.ok{background:#e7f6ed;color:var(--g)}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat,.item{background:#f5f7fa;padding:12px;border-radius:10px;margin:8px 0}.stat strong{display:block;font-size:22px;color:var(--n)}.item p{white-space:pre-wrap;line-height:1.7}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:12px}nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--l);display:grid;grid-template-columns:repeat(4,1fr);padding:7px;z-index:5}nav button{background:transparent;color:var(--m);font-size:12px}nav button.active{color:var(--b);font-weight:bold}.auth{max-width:430px;margin:28px auto}.switch{display:flex;gap:8px}.switch button{flex:1}.modal{position:fixed;inset:0;background:#0008;z-index:10;display:flex;align-items:center;justify-content:center;padding:12px}.modalbox{background:white;width:100%;max-width:600px;max-height:90vh;overflow:auto;border-radius:15px;padding:16px}
 </style>
-</head>
-<body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body>
 <header><div><b>ساترا</b><br><small>مدیریت تعهدات و یادداشت‌ها</small></div><small id="userLabel"></small></header>
 <main>
-<section id="authBox" class="auth card">
-<h2 id="authTitle">ورود به ساترا</h2>
-<div class="authswitch"><button class="primary" id="loginTab" onclick="authMode('login')">ورود</button><button class="secondary" id="signupTab" onclick="authMode('signup')">ایجاد حساب همکار</button></div>
+<section id="authBox" class="auth card"><h2 id="authTitle">ورود به ساترا</h2>
+<div class="switch"><button id="loginTab" class="primary" type="button">ورود</button><button id="signupTab" class="secondary" type="button">ایجاد حساب همکار</button></div>
 <div id="nameWrap" class="hidden"><label>نام و نام خانوادگی</label><input id="fullName" placeholder="نام همکار"></div>
-<label>ایمیل</label><input id="email" type="email" autocomplete="username" placeholder="ایمیل">
-<label>رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور">
-<button class="primary full" id="authButton" onclick="authenticate()">ورود</button>
-<div id="authMsg"></div>
-<p class="muted">حساب مدیر باید از قبل در سامانه موجود باشد. حساب‌های تازه به‌صورت همکار ثبت می‌شوند.</p>
-</section>
-
+<label>ایمیل</label><input id="email" type="email" autocomplete="username"><label>رمز عبور</label><input id="password" type="password" autocomplete="current-password">
+<button id="authButton" class="primary full" type="button">ورود</button><div id="authMsg" class="msg hidden"></div>
+<p class="muted">حساب‌های تازه به‌صورت همکار ثبت می‌شوند.</p></section>
 <section id="appBox" class="hidden">
-<section id="page-home" class="page">
-<div class="card"><h2 id="welcome">داشبورد</h2><div class="muted" id="today"></div></div>
-<div class="card"><h2>خلاصه تعهدات</h2><div class="stats">
-<div class="stat">کل<strong id="sTotal">۰</strong></div><div class="stat">باز<strong id="sOpen">۰</strong></div>
-<div class="stat">بسته‌شده<strong id="sDone">۰</strong></div><div class="stat">در انتظار بررسی<strong id="sPending">۰</strong></div>
-</div></div>
-<div class="card"><h2>آخرین تعهدات</h2><div id="homeCommitments"></div></div>
-<div class="card"><h2>یادداشت‌های اخیر</h2><div id="homeNotes"></div></div>
-</section>
-
-<section id="page-jobs" class="page hidden">
-<div class="card" id="newJobCard">
-<h2>ثبت تعهد</h2>
-<label>عنوان</label><input id="jobTitle" placeholder="عنوان تعهد">
-<label>شرح</label><textarea id="jobDescription" placeholder="شرح و توضیحات"></textarea>
-<label>مسئول انجام</label><select id="jobAssignee"></select>
-<div class="row"><div><label>اولویت</label><select id="jobPriority"><option value="normal">عادی</option><option value="low">کم</option><option value="high">مهم</option><option value="urgent">فوری</option></select></div>
-<div><label>ساعت سررسید</label><input id="jobTime" type="time" value="15:00"></div></div>
-<label>تاریخ شمسی سررسید</label><input id="jobDate" readonly placeholder="برای انتخاب تاریخ لمس کنید" onclick="openCalendar('jobDate')">
-<button class="primary full" onclick="createJob()">ثبت تعهد</button><div id="jobMsg"></div>
-</div>
-<div class="card"><div class="itemhead"><h2>فهرست تعهدات</h2><button class="secondary" onclick="refreshAll()">بروزرسانی</button></div><div id="jobList">در حال بارگذاری...</div></div>
-</section>
-
-<section id="page-notes" class="page hidden">
-<div class="card"><h2 id="noteHeading">یادداشت شخصی</h2><input id="noteId" type="hidden">
-<label>عنوان</label><input id="noteTitle" placeholder="عنوان">
-<label>دسته‌بندی</label><input id="noteCategory" value="عمومی" placeholder="مثلاً کاری یا شخصی">
-<label>متن</label><textarea id="noteContent" placeholder="متن یادداشت"></textarea>
-<label>وضعیت</label><select id="noteStatus"><option value="open">باز</option><option value="waiting">در انتظار</option><option value="completed">انجام‌شده</option></select>
-<label>تاریخ سررسید شمسی (اختیاری)</label><input id="noteDate" readonly placeholder="انتخاب تاریخ" onclick="openCalendar('noteDate')">
-<div class="actions"><button class="primary" onclick="saveNote()">ذخیره</button><button class="secondary" onclick="clearNote()">فرم جدید</button></div><div id="noteMsg"></div></div>
-<div class="card"><h2>یادداشت‌های من</h2><div id="noteList"></div></div>
-</section>
-
-<section id="page-account" class="page hidden"><div class="card"><h2>حساب کاربری</h2><p id="accountName"></p><p id="accountEmail" class="muted"></p><p id="accountRole" class="muted"></p><button class="secondary full" onclick="refreshAll()">بروزرسانی</button><button class="danger full" onclick="logout()">خروج</button></div></section>
-</section>
-</main>
-
-<nav id="nav" class="hidden">
-<button data-page="home" class="active" onclick="showPage('home')"><span>⌂</span>خانه</button>
-<button data-page="jobs" onclick="showPage('jobs')"><span>▤</span>تعهدات</button>
-<button data-page="notes" onclick="showPage('notes')"><span>✎</span>یادداشت‌ها</button>
-<button data-page="account" onclick="showPage('account')"><span>♙</span>حساب</button>
-</nav>
-
-<div id="detailModal" class="modal hidden" onclick="if(event.target.id==='detailModal')closeDetail()"><div class="modalbox"><div class="itemhead"><h2>جزئیات تعهد</h2><button class="secondary" onclick="closeDetail()">بستن</button></div><div id="detailBody"></div></div></div>
-<div id="calendarModal" class="modal hidden" onclick="if(event.target.id==='calendarModal')closeCalendar()"><div class="modalbox calendarbox"><div class="calhead"><button onclick="monthMove(-1)">ماه قبل</button><b id="calTitle"></b><button onclick="monthMove(1)">ماه بعد</button></div><div class="calgrid" id="calGrid"></div><button class="secondary full" onclick="closeCalendar()">بستن</button></div></div>
-
+<section id="page-home" class="page"><div class="card"><h2 id="welcome">داشبورد</h2><div id="today" class="muted"></div></div><div class="card"><h2>خلاصه تعهدات</h2><div class="stats"><div class="stat">کل<strong id="sTotal">۰</strong></div><div class="stat">باز<strong id="sOpen">۰</strong></div><div class="stat">بسته‌شده<strong id="sDone">۰</strong></div><div class="stat">در انتظار بررسی<strong id="sPending">۰</strong></div></div></div><div class="card"><h2>آخرین تعهدات</h2><div id="homeJobs"></div></div><div class="card"><h2>یادداشت‌های اخیر</h2><div id="homeNotes"></div></div></section>
+<section id="page-jobs" class="page hidden"><div class="card" id="newJobCard"><h2>ثبت تعهد</h2><label>عنوان</label><input id="jobTitle"><label>شرح</label><textarea id="jobDescription"></textarea><label>مسئول انجام</label><select id="jobAssignee"></select><div class="row"><div><label>اولویت</label><select id="jobPriority"><option value="normal">عادی</option><option value="low">کم</option><option value="high">مهم</option><option value="urgent">فوری</option></select></div><div><label>تاریخ سررسید (میلادی)</label><input id="jobDate" type="date"></div></div><button id="createJobBtn" class="primary full">ثبت تعهد</button><div id="jobMsg"></div></div><div class="card"><h2>فهرست تعهدات</h2><button id="refreshBtn" class="secondary">بروزرسانی</button><div id="jobList"></div></div></section>
+<section id="page-notes" class="page hidden"><div class="card"><h2>یادداشت شخصی</h2><input id="noteId" type="hidden"><label>عنوان</label><input id="noteTitle"><label>دسته‌بندی</label><input id="noteCategory" value="عمومی"><label>متن</label><textarea id="noteContent"></textarea><label>وضعیت</label><select id="noteStatus"><option value="open">باز</option><option value="waiting">در انتظار</option><option value="completed">انجام‌شده</option></select><label>سررسید (اختیاری)</label><input id="noteDate" type="date"><div class="actions"><button id="saveNoteBtn" class="primary">ذخیره</button><button id="clearNoteBtn" class="secondary">فرم جدید</button></div><div id="noteMsg"></div></div><div class="card"><h2>یادداشت‌های من</h2><div id="noteList"></div></div></section>
+<section id="page-account" class="page hidden"><div class="card"><h2>حساب کاربری</h2><p id="accountName"></p><p id="accountEmail" class="muted"></p><p id="accountRole" class="muted"></p><button id="logoutBtn" class="danger full">خروج</button></div></section>
+</section></main>
+<nav id="nav" class="hidden"><button data-page="home" class="active">⌂ خانه</button><button data-page="jobs">▤ تعهدات</button><button data-page="notes">✎ یادداشت‌ها</button><button data-page="account">♙ حساب</button></nav>
+<div id="detailModal" class="modal hidden"><div class="modalbox"><button id="closeDetailBtn" class="secondary">بستن</button><div id="detailBody"></div></div></div>
 <script>
-const URL='https://vuosumwncrkxkgbarbbb.supabase.co';
-const KEY='sb_publishable__uY2bFmHjJYOEnsG6ouOrg_9XB8kztl';
-const db=window.supabase.createClient(URL,KEY);
-let user=null,me=null,admin=false,people=[],jobs=[],tasks=[],authKind='login',calTarget='',cy=0,cm=0,selectedJob=null;
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-const en=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-function say(id,t,kind=''){let e=$(id);e.className='msg '+kind;e.textContent=t}
+'use strict';
+const URL='https://vuosumwncrkxkgbarbbb.supabase.co',KEY='sb_publishable__uY2bFmHjJYOEnsG6ouOrg_9XB8kztl';
+let db=null,user=null,me=null,admin=false,people=[],jobs=[],tasks=[],authKind='login',selectedJob=null;
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(id,t,k=''){let e=$(id);e.className='msg '+k;e.textContent=t;e.classList.remove('hidden')}
+function hide(id){$(id).classList.add('hidden')}
+function authMode(k){authKind=k;$('nameWrap').classList.toggle('hidden',k!=='signup');$('authTitle').textContent=k==='login'?'ورود به ساترا':'ایجاد حساب همکار';$('authButton').textContent=k==='login'?'ورود':'ثبت‌نام همکار';$('loginTab').className=k==='login'?'primary':'secondary';$('signupTab').className=k==='signup'?'primary':'secondary';hide('authMsg')}
 function status(s){return ({open:'باز',completed:'بسته‌شده',waiting:'در انتظار'})[s]||s||'—'}
-function review(s){return ({pending:'در انتظار بررسی',approved:'تأیید شده',rejected:'رد شده'})[s]||'گزارش ثبت نشده'}
-function prio(s){return ({low:'کم',normal:'عادی',high:'مهم',urgent:'فوری'})[s]||s||'عادی'}
-function jparts(d){let a=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d),o={};a.forEach(x=>{if(x.type!=='literal')o[x.type]=+x.value});return o}
-function gdate(y,m,d){let x=new Date(y+621,0,1);for(let i=0;i<370;i++){let z=new Date(x);z.setDate(x.getDate()+i);let p=jparts(z);if(p.year===y&&p.month===m&&p.day===d)return z}throw Error('تاریخ شمسی نامعتبر است')}
-function toISO(s,time='00:00'){if(!s)return null;let a=en(s).split('/').map(Number);if(a.length!==3||a[1]<1||a[1]>12||a[2]<1||a[2]>31)throw Error('تاریخ را درست انتخاب کن');let d=gdate(...a),t=time.split(':').map(Number);d.setHours(t[0]||0,t[1]||0,0,0);return d.toISOString()}
-function jstr(iso){if(!iso)return '—';let p=jparts(new Date(iso));return fa(p.year+'/'+String(p.month).padStart(2,'0')+'/'+String(p.day).padStart(2,'0'))}
+function priority(s){return ({low:'کم',normal:'عادی',high:'مهم',urgent:'فوری'})[s]||s}
 function showPage(n){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+n).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===n));if(n==='home')renderHome();if(n==='jobs')renderJobs();if(n==='notes')renderNotes()}
-function authMode(k){authKind=k;$('nameWrap').classList.toggle('hidden',k!=='signup');$('authTitle').textContent=k==='login'?'ورود به ساترا':'ایجاد حساب همکار';$('authButton').textContent=k==='login'?'ورود':'ثبت‌نام همکار';$('loginTab').className=k==='login'?'primary':'secondary';$('signupTab').className=k==='signup'?'primary':'secondary';$('authMsg').textContent=''}
-async function authenticate(){let email=$('email').value.trim(),password=$('password').value;if(!email||!password){say('authMsg','ایمیل و رمز عبور را وارد کن','err');return}
-if(authKind==='login'){let {data,error}=await db.auth.signInWithPassword({email,password});if(error)return say('authMsg',error.message,'err');await boot(data.user)}
-else{let name=$('fullName').value.trim();if(!name)return say('authMsg','نام همکار را وارد کن','err');let {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)return say('authMsg',error.message,'err');if(data.session)await boot(data.user);else say('authMsg','درخواست ثبت‌نام انجام شد. اگر تأیید ایمیل فعال است، ایمیل را تأیید کن و سپس وارد شو.','ok')}
-}
-async function boot(u){user=u;let {data:p,error}=await db.from('profiles').select('id,display_name,role').eq('id',u.id).maybeSingle();if(error)return alert('دریافت پروفایل ناموفق بود: '+error.message);if(!p)return alert('پروفایل این حساب ساخته نشده است. مدیر باید تنظیم ثبت‌نام را بررسی کند.');me=p;admin=String(p.role||'').trim().toLowerCase()==='admin';$('authBox').classList.add('hidden');$('appBox').classList.remove('hidden');$('nav').classList.remove('hidden');$('userLabel').textContent=p.display_name||'';$('welcome').textContent='سلام '+(p.display_name||'');$('accountName').textContent='نام: '+(p.display_name||'');$('accountEmail').textContent='ایمیل: '+u.email;$('accountRole').textContent='نقش: '+(admin?'مدیر':'همکار');$('newJobCard').classList.toggle('hidden',!admin);if(admin)await loadPeople();await refreshAll();showPage('home')}
-async function loadPeople(){let {data,error}=await db.from('profiles').select('id,display_name,role').order('display_name');if(error){console.error(error);return}people=data||[];let s=$('jobAssignee');s.innerHTML='';people.forEach(p=>{let o=document.createElement('option');o.value=p.id;o.textContent=(p.id===user.id?'خودم - ':'')+(p.display_name||'همکار');s.appendChild(o)});if(!s.options.length)s.innerHTML='<option value="">حسابی موجود نیست</option>'}
-async function logout(){await db.auth.signOut();user=null;me=null;$('appBox').classList.add('hidden');$('nav').classList.add('hidden');$('authBox').classList.remove('hidden')}
+function fatal(t){msg('authMsg',t,'err')}
+async function authenticate(){try{if(!db)throw Error('کتابخانه اتصال به سرور بارگذاری نشده است. صفحه را دوباره بارگذاری کن.');let email=$('email').value.trim(),password=$('password').value;if(!email||!password)throw Error('ایمیل و رمز عبور را وارد کن');$('authButton').disabled=true;$('authButton').textContent='لطفاً صبر کن...';hide('authMsg');
+if(authKind==='login'){let {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await boot(data.user)}
+else{let name=$('fullName').value.trim();if(!name)throw Error('نام همکار را وارد کن');let {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)throw error;if(data.session)await boot(data.user);else msg('authMsg','ثبت‌نام انجام شد. اگر تأیید ایمیل فعال است، ایمیل را تأیید کن و سپس وارد شو.','ok')}
+}catch(e){fatal('خطا: '+(e.message||String(e)))}finally{$('authButton').disabled=false;$('authButton').textContent=authKind==='login'?'ورود':'ثبت‌نام همکار'}}
+async function boot(u){try{user=u;let {data:p,error}=await db.from('profiles').select('id,display_name,role').eq('id',u.id).maybeSingle();if(error)throw error;if(!p)throw Error('پروفایل این حساب ساخته نشده است.');me=p;admin=String(p.role||'').trim().toLowerCase()==='admin';$('authBox').classList.add('hidden');$('appBox').classList.remove('hidden');$('nav').classList.remove('hidden');$('userLabel').textContent=p.display_name||'';$('welcome').textContent='سلام '+(p.display_name||'');$('accountName').textContent='نام: '+(p.display_name||'');$('accountEmail').textContent='ایمیل: '+u.email;$('accountRole').textContent='نقش: '+(admin?'مدیر':'همکار');$('newJobCard').classList.toggle('hidden',!admin);if(admin)await loadPeople();await refreshAll();showPage('home')}catch(e){fatal('آماده‌سازی حساب ناموفق بود: '+e.message)}}
+async function loadPeople(){let {data,error}=await db.from('profiles').select('id,display_name,role').order('display_name');if(error)throw error;people=data||[];$('jobAssignee').innerHTML=people.map(p=>`<option value="${p.id}">${esc(p.display_name||'همکار')}${p.id===user.id?' (خودم)':''}</option>`).join('')}
+async function logout(){await db.auth.signOut();user=null;$('appBox').classList.add('hidden');$('nav').classList.add('hidden');$('authBox').classList.remove('hidden')}
 async function refreshAll(){await loadJobs();await loadTasks();renderHome()}
 async function loadJobs(){let q=db.from('commitments').select('*').order('created_at',{ascending:false});if(!admin)q=q.eq('assigned_to',user.id);let {data,error}=await q;if(error){$('jobList').textContent='خطا: '+error.message;return}jobs=data||[];renderJobs();renderHome()}
-async function createJob(){let title=$('jobTitle').value.trim();if(!title)return say('jobMsg','عنوان را وارد کن','err');let assignee=$('jobAssignee').value;if(!assignee)return say('jobMsg','مسئول تعهد را انتخاب کن','err');let due;try{due=toISO($('jobDate').value,$('jobTime').value)}catch(e){return say('jobMsg',e.message,'err')}
-let {error}=await db.from('commitments').insert({created_by:user.id,assigned_to:assignee,title,description:$('jobDescription').value.trim(),priority:$('jobPriority').value,due_at:due,status:'open'});if(error)return say('jobMsg','ثبت ناموفق: '+error.message,'err');$('jobTitle').value='';$('jobDescription').value='';$('jobDate').value='';say('jobMsg','تعهد ثبت شد','ok');await loadJobs()}
-function renderJobs(){$('jobList').innerHTML=jobs.length?jobs.map(j=>`<div class="item" onclick="openDetail('${j.id}')"><div class="itemhead"><b>${esc(j.title)}</b><span class="tag ${j.status==='completed'?'green':''}">${status(j.status)}</span></div><p>${esc(j.description||'بدون شرح')}</p><div class="muted">سررسید: ${jstr(j.due_at)} · اولویت: ${prio(j.priority)}</div><div class="actions"><button class="primary" onclick="event.stopPropagation();openDetail('${j.id}')">بازکردن و عملیات</button></div></div>`).join(''):'هنوز تعهدی ثبت نشده است.'}
-function openDetail(id){selectedJob=jobs.find(x=>x.id===id);if(!selectedJob)return;renderDetail();$('detailModal').classList.remove('hidden')}
-function closeDetail(){$('detailModal').classList.add('hidden')}
-function renderDetail(){let j=selectedJob,own=j.assigned_to===user.id;let html=`<h3>${esc(j.title)}</h3><p>${esc(j.description||'بدون شرح')}</p><p class="muted">وضعیت: ${status(j.status)} | اولویت: ${prio(j.priority)} | سررسید: ${jstr(j.due_at)}</p><hr>`;
-if(j.response_text)html+=`<b>گزارش همکار</b><p>${esc(j.response_text)}</p><span class="tag ${j.review_status==='approved'?'green':j.review_status==='rejected'?'red':'orange'}">${review(j.review_status)}</span>`;
-if(j.review_note)html+=`<p><b>نظر مدیر:</b> ${esc(j.review_note)}</p>`;
-if(!admin&&own&&j.status!=='completed')html+=`<label>${j.response_text?'اصلاح و ارسال مجدد گزارش':'گزارش انجام کار'}</label><textarea id="responseText" placeholder="گزارش خود را بنویس">${esc(j.response_text||'')}</textarea><button class="primary full" onclick="sendResponse()">ارسال گزارش به مدیر</button>`;
-if(admin&&j.response_text&&j.review_status==='pending')html+=`<label>توضیح مدیر (اختیاری)</label><textarea id="managerNote" placeholder="توضیح بررسی"></textarea><div class="actions"><button class="success" onclick="decide('approved')">تأیید و بستن تعهد</button><button class="danger" onclick="decide('rejected')">رد و بازگرداندن به همکار</button></div>`;
-if(admin&&j.status==='completed')html+=`<div class="actions"><button class="warning" onclick="reopenJob()">بازگشایی تعهد</button></div>`;
-if(admin)html+=`<div class="muted">مسئول: ${esc(people.find(p=>p.id===j.assigned_to)?.display_name|| (j.assigned_to===user.id?'خودم':'همکار'))}</div>`;
-$('detailBody').innerHTML=html}
-async function sendResponse(){let txt=$('responseText').value.trim();if(!txt)return alert('گزارش را بنویس');let {error}=await db.rpc('submit_commitment_response',{p_commitment_id:selectedJob.id,p_response_text:txt});if(error)return alert('ارسال گزارش ناموفق: '+error.message);alert('گزارش ارسال شد');closeDetail();await loadJobs()}
-async function decide(decision){let note=$('managerNote')?.value.trim()||'';let {error}=await db.rpc('review_commitment_response',{p_commitment_id:selectedJob.id,p_decision:decision,p_note:note});if(error)return alert('عملیات انجام نشد: '+error.message);alert(decision==='approved'?'گزارش تأیید و تعهد بسته شد':'گزارش رد و برای همکار بازگردانده شد');closeDetail();await loadJobs()}
-async function reopenJob(){let {error}=await db.from('commitments').update({status:'open',response_text:null,responded_at:null,review_status:'pending',reviewed_by:null,reviewed_at:null,review_note:null}).eq('id',selectedJob.id);if(error)return alert('بازگشایی ناموفق: '+error.message);alert('تعهد دوباره باز شد');closeDetail();await loadJobs()}
-async function loadTasks(){let {data,error}=await db.from('personal_tasks').select('*').eq('user_id',user.id).order('created_at',{ascending:false});if(error){$('noteList').textContent='خطا: '+error.message;return}tasks=data||[];renderNotes();renderHome()}
-function clearNote(){$('noteId').value='';$('noteTitle').value='';$('noteCategory').value='عمومی';$('noteContent').value='';$('noteStatus').value='open';$('noteDate').value='';$('noteHeading').textContent='یادداشت شخصی'}
-async function saveNote(){let title=$('noteTitle').value.trim();if(!title)return say('noteMsg','عنوان را وارد کن','err');let due;try{due=toISO($('noteDate').value,'23:59')}catch(e){return say('noteMsg',e.message,'err')}let obj={user_id:user.id,title,category:$('noteCategory').value.trim()||'عمومی',content:$('noteContent').value.trim(),status:$('noteStatus').value,due_at:due,updated_at:new Date().toISOString()};let id=$('noteId').value;let r=id?await db.from('personal_tasks').update(obj).eq('id',id).eq('user_id',user.id):await db.from('personal_tasks').insert(obj);if(r.error)return say('noteMsg','ذخیره ناموفق: '+r.error.message,'err');clearNote();say('noteMsg','یادداشت ذخیره شد','ok');await loadTasks()}
-function editTask(id){let n=tasks.find(x=>x.id===id);if(!n)return;$('noteId').value=n.id;$('noteTitle').value=n.title||'';$('noteCategory').value=n.category||'عمومی';$('noteContent').value=n.content||'';$('noteStatus').value=n.status||'open';$('noteDate').value=n.due_at?jstr(n.due_at):'';$('noteHeading').textContent='ویرایش یادداشت';showPage('notes');window.scrollTo(0,0)}
-async function deleteTask(id){if(!confirm('یادداشت حذف شود؟'))return;let {error}=await db.from('personal_tasks').delete().eq('id',id).eq('user_id',user.id);if(error)return alert(error.message);await loadTasks()}
-function renderNotes(){$('noteList').innerHTML=tasks.length?tasks.map(n=>`<div class="item"><div class="itemhead"><b>${esc(n.title)}</b><span class="tag">${status(n.status)}</span></div><div class="muted">دسته: ${esc(n.category||'عمومی')} · سررسید: ${jstr(n.due_at)}</div><p>${esc(n.content||'')}</p><div class="actions"><button class="secondary" onclick="editTask('${n.id}')">ویرایش</button><button class="danger" onclick="deleteTask('${n.id}')">حذف</button></div></div>`).join(''):'یادداشتی ثبت نشده است.'}
-function renderHome(){$('today').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{dateStyle:'full'}).format(new Date());let done=jobs.filter(j=>j.status==='completed').length,pending=jobs.filter(j=>j.response_text&&j.review_status==='pending').length;$('sTotal').textContent=fa(jobs.length);$('sOpen').textContent=fa(jobs.length-done);$('sDone').textContent=fa(done);$('sPending').textContent=fa(pending);$('homeCommitments').innerHTML=jobs.slice(0,3).map(j=>`<div class="item" onclick="showPage('jobs');openDetail('${j.id}')">${esc(j.title)} <span class="tag">${status(j.status)}</span></div>`).join('')||'تعهدی نیست';$('homeNotes').innerHTML=tasks.slice(0,3).map(n=>`<div class="item">${esc(n.title)}</div>`).join('')||'یادداشتی نیست'}
-function openCalendar(target){calTarget=target;let p;if($(target).value){let a=en($(target).value).split('/').map(Number);cy=a[0];cm=a[1]}else{p=jparts(new Date());cy=p.year;cm=p.month}drawCalendar();$('calendarModal').classList.remove('hidden')}
-function closeCalendar(){$('calendarModal').classList.add('hidden')}
-function monthMove(n){cm+=n;if(cm>12){cm=1;cy++}if(cm<1){cm=12;cy--}drawCalendar()}
-function drawCalendar(){let names=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];$('calTitle').textContent=names[cm-1]+' '+fa(cy);let g=$('calGrid');g.innerHTML='';['ش','ی','د','س','چ','پ','ج'].forEach(x=>{let e=document.createElement('div');e.className='weekday';e.textContent=x;g.appendChild(e)});let first=gdate(cy,cm,1),offset=(first.getDay()+1)%7,start=new Date(first);start.setDate(first.getDate()-offset);for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let p=jparts(d),e=document.createElement('div');e.className='day'+(p.month!==cm?' other':'');e.textContent=fa(p.day);e.onclick=()=>{$(calTarget).value=fa(p.year+'/'+String(p.month).padStart(2,'0')+'/'+String(p.day).padStart(2,'0'));closeCalendar()};g.appendChild(e)}}
-db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){ $('appBox').classList.add('hidden');$('nav').classList.add('hidden');$('authBox').classList.remove('hidden')}});
-(async()=>{let {data}=await db.auth.getSession();if(data.session)await boot(data.session.user)})();
-</script>
-</body></html>
+async function createJob(){try{let title=$('jobTitle').value.trim(),assignee=$('jobAssignee').value;if(!title||!assignee)throw Error('عنوان و مسئول انجام را مشخص کن');let date=$('jobDate').value?new Date($('jobDate').value+'T15:00:00').toISOString():null;let {error}=await db.from('commitments').insert({created_by:user.id,assigned_to:assignee,title,description:$('jobDescription').value.trim(),priority:$('jobPriority').value,due_at:date,status:'open'});if(error)throw error;$('jobTitle').value='';$('jobDescription').value='';$('jobDate').value='';msg('jobMsg','تعهد ثبت شد','ok');await loadJobs()}catch(e){msg('jobMsg','ثبت ناموفق: '+e.message,'err')}}
+function renderJobs(){$('jobList').innerHTML=jobs.length?jobs.map(j=>`<div class="item"><b>${esc(j.title)}</b> · ${status(j.status)}<p>${esc(j.description||'بدون شرح')}</p><small>سررسید: ${j.due_at?new Date(j.due_at).toLocaleDateString('fa-IR'):'—'} | اولویت: ${priority(j.priority)}</small><div class="actions"><button class="primary" data-job="${j.id}">بازکردن و عملیات</button></div></div>`).join(''):'هنوز تعهدی ثبت نشده است.'}
+function openDetail(id){selectedJob=jobs.find(j=>j.id===id);if(!selectedJob)return;let j=selectedJob,own=j.assigned_to===user.id,html=`<h2>${esc(j.title)}</h2><p>${esc(j.description||'بدون شرح')}</p><p>وضعیت: ${status(j.status)} | اولویت: ${priority(j.priority)}</p>`;
+if(j.response_text)html+=`<b>گزارش همکار</b><p>${esc(j.response_text)}</p><p>وضعیت بررسی: ${j.review_status==='pending'?'در انتظار بررسی':j.review_status==='approved'?'تأیید شده':'رد شده'}</p>`;
+if(j.review_note)html+=`<p>نظر مدیر: ${esc(j.review_note)}</p>`;
+if(!admin&&own&&j.status!=='completed')html+=`<label>گزارش انجام کار</label><textarea id="responseText">${esc(j.response_text||'')}</textarea><button id="sendResponseBtn" class="primary full">ارسال گزارش</button>`;
+if(admin&&j.response_text&&j.review_status==='pending')html+=`<label>توضیح مدیر</label><textarea id="managerNote"></textarea><div class="actions"><button id="approveBtn" class="success">تأیید و بستن</button><button id="rejectBtn" class="danger">رد و بازگرداندن</button></div>`;
+if(admin&&j.status==='completed')html+=`<button id="reopenBtn" class="secondary full">بازگشایی تعهد</button>`;
+$('detailBody').innerHTML=html;$('detailModal').classList.remove('hidden');
+if($('sendResponseBtn'))$('sendResponseBtn').onclick=sendResponse;if($('approveBtn'))$('approveBtn').onclick=()=>reviewJob('approved');if($('rejectBtn'))$('rejectBtn').onclick=()=>reviewJob('rejected');if($('reopenBtn'))$('reopenBtn').onclick=reopenJob}
+async function sendResponse(){try{let t=$('responseText').value.trim();if(!t)throw Error('گزارش را بنویس');let {error}=await db.rpc('submit_commitment_response',{p_commitment_id:selectedJob.id,p_response_text:t});if(error)throw error;$('detailModal').classList.add('hidden');await loadJobs();alert('گزارش ارسال شد')}catch(e){alert(e.message)}}
+async function reviewJob(decision){try{let {error}=await db.rpc('review_commitment_response',{p_commitment_id:selectedJob.id,p_decision:decision,p_note:$('managerNote').value.trim()});if(error)throw error;$('detailModal').classList.add('hidden');await loadJobs()}catch(e){alert(e.message)}}
+async function reopenJob(){try{let {error}=await db.from('commitments').update({status:'open',response_text:null,responded_at:null,review_status:'pending',reviewed_by:null,reviewed_at:null,review_note:null}).eq('id',selectedJob.id);if(error)throw error;$('detailModal').classList.add('hidden');await loadJobs()}catch(e){alert(e.message)}}
+async function loadTasks(){let {data,error}=await db.from('personal_tasks').select('*').eq('user_id',user.id).order('created_at',{ascending:false});if(error){$('noteList').textContent=error.message;return}tasks=data||[];renderNotes();renderHome()}
+function clearNote(){$('noteId').value='';$('noteTitle').value='';$('noteCategory').value='عمومی';$('noteContent').value='';$('noteStatus').value='open';$('noteDate').value=''}
+async function saveNote(){try{let title=$('noteTitle').value.trim();if(!title)throw Error('عنوان را وارد کن');let due=$('noteDate').value?new Date($('noteDate').value+'T23:59:00').toISOString():null,obj={user_id:user.id,title,category:$('noteCategory').value.trim()||'عمومی',content:$('noteContent').value.trim(),status:$('noteStatus').value,due_at:due,updated_at:new Date().toISOString()},id=$('noteId').value,r=id?await db.from('personal_tasks').update(obj).eq('id',id).eq('user_id',user.id):await db.from('personal_tasks').insert(obj);if(r.error)throw r.error;clearNote();msg('noteMsg','یادداشت ذخیره شد','ok');await loadTasks()}catch(e){msg('noteMsg','ذخیره ناموفق: '+e.message,'err')}}
+function renderNotes(){$('noteList').innerHTML=tasks.length?tasks.map(n=>`<div class="item"><b>${esc(n.title)}</b> · ${esc(n.category||'عمومی')}<p>${esc(n.content||'')}</p><small>${status(n.status)}</small><div class="actions"><button data-edit="${n.id}" class="secondary">ویرایش</button><button data-del="${n.id}" class="danger">حذف</button></div></div>`).join(''):'یادداشتی ثبت نشده است.'}
+function editNote(id){let n=tasks.find(x=>x.id===id);if(!n)return;$('noteId').value=n.id;$('noteTitle').value=n.title||'';$('noteCategory').value=n.category||'عمومی';$('noteContent').value=n.content||'';$('noteStatus').value=n.status||'open';$('noteDate').value=n.due_at?new Date(n.due_at).toISOString().slice(0,10):'';showPage('notes');window.scrollTo(0,0)}
+async function deleteNote(id){if(!confirm('یادداشت حذف شود؟'))return;let {error}=await db.from('personal_tasks').delete().eq('id',id).eq('user_id',user.id);if(error)alert(error.message);else await loadTasks()}
+function renderHome(){let done=jobs.filter(j=>j.status==='completed').length,pending=jobs.filter(j=>j.response_text&&j.review_status==='pending').length;$('today').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{dateStyle:'full'}).format(new Date());$('sTotal').textContent=jobs.length;$('sOpen').textContent=jobs.length-done;$('sDone').textContent=done;$('sPending').textContent=pending;$('homeJobs').innerHTML=jobs.slice(0,4).map(j=>`<div class="item">${esc(j.title)} · ${status(j.status)} <button data-job="${j.id}">بازکردن</button></div>`).join('')||'تعهدی نیست';$('homeNotes').innerHTML=tasks.slice(0,4).map(n=>`<div class="item">${esc(n.title)}</div>`).join('')||'یادداشتی نیست'}
+function init(){ $('loginTab').onclick=()=>authMode('login');$('signupTab').onclick=()=>authMode('signup');$('authButton').onclick=authenticate;$('createJobBtn').onclick=createJob;$('refreshBtn').onclick=()=>refreshAll().catch(e=>alert(e.message));$('saveNoteBtn').onclick=saveNote;$('clearNoteBtn').onclick=clearNote;$('logoutBtn').onclick=logout;$('closeDetailBtn').onclick=()=>$('detailModal').classList.add('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.addEventListener('click',e=>{let j=e.target.closest('[data-job]');if(j){openDetail(j.dataset.job);return}let a=e.target.closest('[data-edit]');if(a){editNote(a.dataset.edit);return}let d=e.target.closest('[data-del]');if(d)deleteNote(d.dataset.del)});
+if(!window.supabase||!window.supabase.createClient){fatal('کتابخانه Supabase بارگذاری نشده است. دکمه تغییر حالت ورود/ثبت‌نام باید کار کند؛ برای ورود، دسترسی به cdn.jsdelivr.net لازم است.');return}
+try{db=window.supabase.createClient(URL,KEY)}catch(e){fatal('راه‌اندازی اتصال ناموفق: '+e.message);return}
+db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){$('appBox').classList.add('hidden');$('nav').classList.add('hidden');$('authBox').classList.remove('hidden')}});
+db.auth.getSession().then(({data,error})=>{if(error)fatal(error.message);else if(data.session)boot(data.session.user)}).catch(e=>fatal(e.message))}
+window.addEventListener('error',e=>{try{fatal('خطای برنامه: '+e.message)}catch(_){}});
+window.addEventListener('unhandledrejection',e=>{try{fatal('خطای ارتباط: '+(e.reason?.message||String(e.reason)))}catch(_){}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+</script></body></html>
