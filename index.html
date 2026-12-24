@@ -2,117 +2,208 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14243a">
-  <title>ساترا | مدیریت تعهدات</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;background:#f3f5f9;color:#18283d;font-family:Tahoma,Arial,sans-serif}
-    header{background:#14243a;color:white;padding:25px 20px;border-radius:0 0 24px 24px}
-    header h1{margin:0 0 8px;font-size:25px}
-    header p{margin:0;color:#cbd5e1;font-size:13px}
-    main{max-width:520px;margin:25px auto;padding:0 16px}
-    .card{background:white;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 5px 20px #14243a0d}
-    h2{font-size:18px;margin:0 0 18px}
-    input{width:100%;padding:14px;margin:7px 0 13px;border:1px solid #dce2eb;border-radius:10px;font-size:15px}
-    button{width:100%;padding:14px;border:0;border-radius:10px;background:#176b87;color:white;font-size:15px;font-weight:bold}
-    button.secondary{background:#e8eef3;color:#24364b;margin-top:10px}
-    .hidden{display:none}
-    .message{font-size:13px;margin-top:14px;line-height:1.8}
-    .tile{padding:17px;background:#f3f6fa;border-radius:12px;margin:10px 0}
-    .muted{color:#64748b;font-size:13px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14243a">
+<title>ساترا | مدیریت تعهدات</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#18283d;font-family:Tahoma,Arial}
+header{background:#14243a;color:white;padding:22px;border-radius:0 0 22px 22px}
+header h1{margin:0 0 8px}
+main{max-width:550px;margin:22px auto;padding:0 14px}
+.card{background:white;border-radius:16px;padding:18px;margin-bottom:15px}
+h2{font-size:18px;margin:0 0 16px}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 12px;border:1px solid #dce2eb;border-radius:9px;font:14px Tahoma}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:#176b87;color:white;font-size:15px;font-weight:bold}
+.secondary{background:#e8eef3;color:#24364b;margin-top:10px}
+.item{background:#f3f6fa;padding:14px;border-radius:10px;margin:10px 0}
+.muted{color:#64748b;font-size:12px}
+.hidden{display:none}
+.message{font-size:13px;line-height:1.8}
+</style>
 </head>
 <body>
 <header>
-  <h1>ساترا</h1>
-  <p>سامانه مدیریت تعهدات و پیگیری امور</p>
+<h1>ساترا</h1>
+<p>سامانه مدیریت تعهدات و پیگیری امور</p>
 </header>
-
 <main>
-  <section class="card" id="loginBox">
-    <h2>ورود به ساترا</h2>
-    <label>ایمیل</label>
-    <input id="email" type="email" placeholder="ایمیل حساب کاربری">
-    <label>رمز عبور</label>
-    <input id="password" type="password" placeholder="رمز عبور">
-    <button id="loginBtn" onclick="login()">ورود</button>
-    <p id="loginMessage" class="message"></p>
-  </section>
+<section class="card" id="loginBox">
+<h2>ورود به ساترا</h2>
+<input id="email" type="email" placeholder="ایمیل">
+<input id="password" type="password" placeholder="رمز عبور">
+<button onclick="login()">ورود</button>
+<p id="loginMessage" class="message"></p>
+</section>
 
-  <section class="card hidden" id="homeBox">
-    <h2>خوش آمدید</h2>
-    <p id="userEmail" class="muted"></p>
-    <div class="tile">📋 تعهدات من</div>
-    <div class="tile">📥 صندوق پاسخ‌ها</div>
-    <div class="tile">📝 دفتر شخصی من</div>
-    <div class="tile">📊 سوابق و گزارش‌ها</div>
-    <button class="secondary" onclick="logout()">خروج از حساب</button>
-  </section>
+<section id="appBox" class="hidden">
+<div class="card">
+<h2>ثبت تعهد جدید</h2>
+<input id="title" placeholder="عنوان تعهد">
+<textarea id="description" placeholder="شرح تعهد"></textarea>
+<label class="muted">مسئول انجام تعهد</label>
+<select id="assignee">
+<option value="">انتخاب همکار</option>
+</select>
+<label class="muted">اولویت</label>
+<select id="priority">
+<option value="عادی">عادی</option>
+<option value="مهم">مهم</option>
+<option value="فوری">فوری</option>
+</select>
+<label class="muted">مهلت انجام</label>
+<input id="due" type="date">
+<button onclick="createCommitment()">ثبت تعهد</button>
+<p id="createMessage" class="message"></p>
+</div>
+
+<div class="card">
+<h2>فهرست تعهدات</h2>
+<div id="commitmentList">در حال دریافت اطلاعات...</div>
+<button class="secondary" onclick="loadCommitments()">بروزرسانی فهرست</button>
+<button class="secondary" onclick="logout()">خروج</button>
+</div>
+</section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://vuosumwncrkxkgbarbbb.supabase.co";
-const SUPABASE_KEY = "sb_publishable__uY2bFmHjJYOEnsG6ouOrg_9XB8kztl";
+const db=window.supabase.createClient(
+"https://vuosumwncrkxkgbarbbb.supabase.co",
+"sb_publishable__uY2bFmHjJYOEnsG6ouOrg_9XB8kztl"
+);
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser=null;
+let isAdmin=false;
 
 async function login(){
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const msg = document.getElementById("loginMessage");
-  const btn = document.getElementById("loginBtn");
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const msg=document.getElementById("loginMessage");
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error){msg.textContent="خطا در ورود: "+error.message;return;}
+await startApp(data.user);
+}
 
-  if(!email || !password){
-    msg.textContent = "ایمیل و رمز عبور را وارد کنید.";
-    return;
-  }
+async function startApp(user){
+currentUser=user;
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("appBox").classList.remove("hidden");
 
-  btn.disabled = true;
-  btn.textContent = "در حال ورود...";
-  msg.textContent = "";
+const {data:profile,error}=await db.from("profiles")
+.select("id,display_name,role").eq("id",user.id).single();
 
-  const {data,error} = await db.auth.signInWithPassword({
-    email,
-    password
-  });
+if(error){
+document.getElementById("commitmentList").textContent=
+"خطا در دریافت پروفایل: "+error.message;
+return;
+}
 
-  btn.disabled = false;
-  btn.textContent = "ورود";
+isAdmin=String(profile.role).trim().toLowerCase()==="admin";
 
-  if(error){
-    msg.textContent = "ورود انجام نشد: " + error.message;
-    return;
-  }
+if(!isAdmin){
+document.querySelector("#appBox .card").classList.add("hidden");
+document.getElementById("commitmentList").textContent=
+"حساب شما با موفقیت وارد شد.";
+return;
+}
 
-  showHome(data.user);
+await loadPeople();
+await loadCommitments();
+}
+
+async function loadPeople(){
+const select=document.getElementById("assignee");
+const {data,error}=await db.from("profiles")
+.select("id,display_name").order("display_name");
+if(error){document.getElementById("createMessage").textContent=
+"خطا در دریافت همکاران: "+error.message;return;}
+select.innerHTML='<option value="">انتخاب همکار</option>';
+(data||[]).forEach(p=>{
+const option=document.createElement("option");
+option.value=p.id;
+option.textContent=p.display_name||p.id;
+select.appendChild(option);
+});
+}
+
+async function createCommitment(){
+const msg=document.getElementById("createMessage");
+const title=document.getElementById("title").value.trim();
+const description=document.getElementById("description").value.trim();
+const assigned_to=document.getElementById("assignee").value;
+const priority=document.getElementById("priority").value;
+const due=document.getElementById("due").value;
+
+if(!title||!assigned_to){
+msg.textContent="عنوان و مسئول انجام تعهد را وارد کنید.";
+return;
+}
+
+const {error}=await db.from("commitments").insert({
+created_by:currentUser.id,
+assigned_to,
+title,
+description,
+priority,
+due_at:due?new Date(due+"T23:59:00").toISOString():null,
+status:"open"
+});
+
+if(error){msg.textContent="خطا در ثبت: "+error.message;return;}
+
+msg.textContent="تعهد با موفقیت ثبت شد.";
+document.getElementById("title").value="";
+document.getElementById("description").value="";
+document.getElementById("assignee").value="";
+document.getElementById("due").value="";
+await loadCommitments();
+}
+
+async function loadCommitments(){
+const list=document.getElementById("commitmentList");
+list.textContent="در حال دریافت...";
+const {data,error}=await db.from("commitments")
+.select("id,title,description,priority,status,due_at,assigned_to")
+.order("created_at",{ascending:false});
+
+if(error){list.textContent="خطا در دریافت تعهدات: "+error.message;return;}
+list.innerHTML="";
+if(!data.length){list.textContent="هنوز تعهدی ثبت نشده است.";return;}
+
+data.forEach(c=>{
+const item=document.createElement("div");
+item.className="item";
+const title=document.createElement("strong");
+title.textContent=c.title;
+const detail=document.createElement("p");
+detail.textContent=c.description||"";
+const info=document.createElement("p");
+info.className="muted";
+info.textContent="اولویت: "+(c.priority||"-")+" | وضعیت: "+(c.status||"-")+
+(c.due_at?" | مهلت: "+new Date(c.due_at).toLocaleDateString("fa-IR"):"");
+item.append(title,detail,info);
+list.appendChild(item);
+});
 }
 
 async function logout(){
-  await db.auth.signOut();
-  document.getElementById("homeBox").classList.add("hidden");
-  document.getElementById("loginBox").classList.remove("hidden");
-}
-
-function showHome(user){
-  document.getElementById("loginBox").classList.add("hidden");
-  document.getElementById("homeBox").classList.remove("hidden");
-  document.getElementById("userEmail").textContent = user.email || "";
+await db.auth.signOut();
+location.reload();
 }
 
 async function checkSession(){
-  const {data} = await db.auth.getSession();
-  if(data.session) showHome(data.session.user);
+const {data}=await db.auth.getSession();
+if(data.session)await startApp(data.session.user);
 }
 
 checkSession();
-
 if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("./sw.js");
+navigator.serviceWorker.register("./sw.js");
 }
 </script>
 </body>
 </html>
+
