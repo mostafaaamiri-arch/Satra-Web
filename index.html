@@ -1,497 +1,692 @@
 
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14243a">
+<meta name="theme-color" content="#142b4a">
 <title>ساترا | مدیریت تعهدات</title>
-<link rel="manifest" href="./manifest.webmanifest">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root{
+  --navy:#142b4a;
+  --blue:#2463a6;
+  --bg:#f2f5f9;
+  --card:#fff;
+  --text:#182638;
+  --muted:#738196;
+  --border:#e1e7ef;
+  --green:#16865b;
+  --red:#c33d4c;
+  --orange:#d58b20;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5f9;color:#18283d;font-family:Tahoma,Arial;padding-bottom:85px}
-header{background:#14243a;color:white;padding:22px;border-radius:0 0 22px 22px}
-header h1{margin:0 0 8px}
-header p{margin:0;font-size:13px;color:#d4dfeb}
-main{max-width:600px;margin:20px auto;padding:0 14px}
-.card{background:white;border-radius:16px;padding:18px;margin-bottom:15px}
-h2{font-size:18px;margin:0 0 16px}
-input,textarea,select{width:100%;padding:13px;margin:7px 0 12px;border:1px solid #dce2eb;border-radius:9px;font:14px Tahoma}
-textarea{min-height:90px}
-button{width:100%;padding:13px;border:0;border-radius:9px;background:#176b87;color:white;font-size:15px;font-weight:bold;cursor:pointer}
-.secondary{background:#e8eef3;color:#24364b;margin-top:10px}
-.item{background:#f3f6fa;padding:14px;border-radius:10px;margin:10px 0}
-.muted{color:#64748b;font-size:12px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Tahoma,Arial,sans-serif;font-size:14px;
+  padding-bottom:85px;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 .hidden{display:none!important}
-.message{font-size:13px;line-height:1.8}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#f1f5f9;border-radius:12px;padding:16px;text-align:center}
-.stat strong{display:block;font-size:25px;margin-bottom:6px;color:#176b87}
-.stat span{font-size:12px;color:#526174}
-.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #00000012;z-index:10}
-.nav button{width:auto;flex:1;background:transparent;color:#64748b;font-size:11px;padding:9px 2px}
-.nav button.active{color:#087b9c;background:#e8f4f8}
-.nav span{display:block;font-size:20px;margin-bottom:5px}
-.page{display:none}
-.page.active{display:block}
+header{
+  background:var(--navy);color:white;padding:18px 16px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+header strong{font-size:21px}
+header small{color:#cbd8e8}
+main{max-width:700px;margin:auto;padding:14px}
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;padding:16px;margin-bottom:13px;
+  box-shadow:0 3px 12px #152b4510;
+}
+h2{font-size:17px;margin:0 0 15px}
+h3{font-size:15px;margin:0 0 8px}
+label{display:block;margin:12px 0 6px;color:#526174}
+input,textarea,select{
+  width:100%;padding:12px;border:1px solid var(--border);
+  border-radius:10px;background:#fff;color:var(--text);
+  outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+textarea{min-height:85px;resize:vertical}
+button.primary{
+  border:0;border-radius:10px;padding:12px 16px;
+  background:var(--blue);color:white;font-weight:bold;
+}
+button.secondary{
+  border:1px solid var(--border);border-radius:9px;
+  padding:9px 12px;background:white;color:var(--text);
+}
+button.danger{background:#fff0f1;color:var(--red);border:0}
+button.success{background:#e8f7ef;color:var(--green);border:0}
+button.warning{background:#fff5e5;color:#9b6410;border:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+.full{width:100%;margin-top:14px}
+.muted{color:var(--muted);font-size:12px}
+.msg{padding:10px;border-radius:9px;margin:10px 0;background:#edf4ff}
+.error{background:#fff0f1;color:var(--red)}
+.good{background:#e8f7ef;color:var(--green)}
+.stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.stat{
+  background:#f5f8fc;border-radius:12px;padding:15px;
+}
+.stat strong{display:block;font-size:24px;color:var(--navy);margin-top:7px}
+.item{
+  border:1px solid var(--border);border-radius:12px;
+  padding:13px;margin:10px 0;background:white;
+}
+.item p{white-space:pre-wrap;line-height:1.8;margin:8px 0}
+.item-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tag{
+  display:inline-block;padding:5px 8px;border-radius:7px;
+  background:#edf2f8;color:#53647a;font-size:11px;
+}
+.tag.green{background:#e7f6ed;color:var(--green)}
+.tag.red{background:#fff0f1;color:var(--red)}
+.tag.orange{background:#fff5e5;color:#9b6410}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.actions button{padding:8px 10px;border-radius:8px}
+nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:10;
+  background:white;border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:7px 3px max(7px,env(safe-area-inset-bottom));
+}
+nav button{
+  border:0;background:transparent;color:var(--muted);
+  padding:7px 2px;font-size:11px;
+}
+nav button span{display:block;font-size:20px;margin-bottom:4px}
+nav button.active{color:var(--blue);font-weight:bold}
+.row{display:flex;gap:9px}
+.row>*{flex:1;min-width:0}
+.date-field{position:relative}
+.date-field input{cursor:pointer}
+.calendar{
+  position:fixed;z-index:30;inset:0;background:#0007;
+  display:flex;align-items:center;justify-content:center;padding:15px;
+}
+.calendar-box{
+  width:100%;max-width:370px;background:white;border-radius:16px;
+  padding:15px;box-shadow:0 10px 40px #0003;
+}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-head button{border:0;background:#edf3fa;border-radius:8px;padding:9px 13px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-grid div{padding:9px 0;border-radius:8px}
+.cal-week{font-size:11px;color:var(--muted)}
+.cal-day{cursor:pointer}
+.cal-day:hover{background:#e8f1fc}
+.cal-day.selected{background:var(--blue);color:white}
+.cal-day.other{color:#c0c7d0}
+.login-wrap{max-width:420px;margin:35px auto}
+hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 </style>
 </head>
 
 <body>
-
 <header>
-<h1>ساترا</h1>
-<p>سامانه مدیریت تعهدات و پیگیری امور</p>
+  <div>
+    <strong>ساترا</strong><br>
+    <small>سامانه مدیریت تعهدات و امور شخصی</small>
+  </div>
+  <span id="userBadge" class="muted"></span>
 </header>
 
 <main>
+  <section id="loginBox" class="login-wrap card">
+    <h2>ورود به ساترا</h2>
+    <div id="loginMsg"></div>
+    <label>ایمیل</label>
+    <input id="email" type="email" autocomplete="username" placeholder="ایمیل حساب کاربری">
+    <label>رمز عبور</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور">
+    <button class="primary full" onclick="login()">ورود</button>
+  </section>
 
-<section class="card" id="loginBox">
-<h2>ورود به ساترا</h2>
-<input id="email" type="email" placeholder="ایمیل">
-<input id="password" type="password" placeholder="رمز عبور">
-<button onclick="login()">ورود</button>
-<p id="loginMessage" class="message"></p>
-</section>
+  <section id="appBox" class="hidden">
+    <section id="page-dashboard" class="page">
+      <div class="card">
+        <h2 id="welcome">داشبورد</h2>
+        <div class="muted" id="todayText"></div>
+      </div>
+      <div class="card">
+        <h2>وضعیت تعهدات</h2>
+        <div class="stats">
+          <div class="stat">کل تعهدات<strong id="statTotal">۰</strong></div>
+          <div class="stat">باز<strong id="statOpen">۰</strong></div>
+          <div class="stat">تکمیل‌شده<strong id="statDone">۰</strong></div>
+          <div class="stat">گزارش در انتظار بررسی<strong id="statPending">۰</strong></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>آخرین تعهدات</h2>
+        <div id="dashboardLatest"></div>
+      </div>
+      <div class="card">
+        <h2>یادداشت‌های اخیر</h2>
+        <div id="dashboardNotes"></div>
+      </div>
+    </section>
 
-<section id="appBox" class="hidden">
+    <section id="page-commitments" class="page hidden">
+      <div class="card" id="createCard">
+        <h2>ثبت تعهد جدید</h2>
+        <label>عنوان تعهد</label>
+        <input id="cTitle" placeholder="عنوان تعهد">
+        <label>شرح تعهد</label>
+        <textarea id="cDescription" placeholder="توضیحات و جزئیات"></textarea>
+        <label>مسئول انجام</label>
+        <select id="cAssignee"></select>
+        <div class="row">
+          <div>
+            <label>اولویت</label>
+            <select id="cPriority">
+              <option value="normal">عادی</option>
+              <option value="low">کم</option>
+              <option value="high">مهم</option>
+              <option value="urgent">فوری</option>
+            </select>
+          </div>
+          <div>
+            <label>ساعت سررسید</label>
+            <input id="cTime" type="time" value="15:00">
+          </div>
+        </div>
+        <label>تاریخ سررسید شمسی</label>
+        <div class="date-field">
+          <input id="cDate" readonly placeholder="برای انتخاب تاریخ لمس کنید"
+            onclick="openCalendar('cDate')">
+        </div>
+        <button class="primary full" onclick="createCommitment()">ثبت تعهد</button>
+        <div id="createMsg"></div>
+      </div>
 
-<!-- داشبورد -->
-<div id="dashboardPage" class="page active">
-<div class="card">
-<h2>داشبورد کلی</h2>
-<p id="welcomeText" class="muted">به ساترا خوش آمدید.</p>
-<div class="stats">
-<div class="stat"><strong id="totalCount">۰</strong><span>کل تعهدات</span></div>
-<div class="stat"><strong id="openCount">۰</strong><span>تعهدات باز</span></div>
-<div class="stat"><strong id="doneCount">۰</strong><span>تعهدات انجام‌شده</span></div>
-<div class="stat"><strong id="myCount">۰</strong><span>تعهدات واگذارشده به من</span></div>
-</div>
-</div>
-<div class="card">
-<h2>دسترسی سریع</h2>
-<button onclick="showPage('commitments')">مشاهده تعهدات</button>
-<button class="secondary" onclick="showPage('notes')">یادداشت‌های شخصی</button>
-</div>
-<div class="card">
-<h2>آخرین تعهدات</h2>
-<div id="recentList" class="muted">در حال دریافت اطلاعات...</div>
-</div>
-</div>
+      <div class="card">
+        <div class="item-top">
+          <h2>فهرست تعهدات</h2>
+          <button class="secondary" onclick="loadAll()">بروزرسانی</button>
+        </div>
+        <div id="commitmentList">در حال دریافت اطلاعات...</div>
+      </div>
+    </section>
 
-<!-- تعهدات -->
-<div id="commitmentsPage" class="page">
+    <section id="page-notes" class="page hidden">
+      <div class="card">
+        <h2 id="noteFormTitle">یادداشت شخصی جدید</h2>
+        <input type="hidden" id="noteId">
+        <label>عنوان</label>
+        <input id="nTitle" placeholder="عنوان یادداشت">
+        <label>دسته‌بندی</label>
+        <input id="nCategory" placeholder="مثلاً کاری، شخصی، پیگیری" value="عمومی">
+        <label>متن یادداشت</label>
+        <textarea id="nContent" placeholder="متن یادداشت یا کاری که باید انجام شود"></textarea>
+        <div class="row">
+          <div>
+            <label>وضعیت</label>
+            <select id="nStatus">
+              <option value="open">باز</option>
+              <option value="waiting">در انتظار</option>
+              <option value="completed">انجام‌شده</option>
+            </select>
+          </div>
+          <div>
+            <label>ساعت یادآوری</label>
+            <input id="nReminderTime" type="time">
+          </div>
+        </div>
+        <label>تاریخ سررسید شمسی</label>
+        <input id="nDate" readonly placeholder="انتخاب تاریخ" onclick="openCalendar('nDate')">
+        <label>تاریخ یادآوری شمسی</label>
+        <input id="nReminderDate" readonly placeholder="اختیاری" onclick="openCalendar('nReminderDate')">
+        <div class="actions">
+          <button class="primary" onclick="saveNote()">ذخیره یادداشت</button>
+          <button class="secondary" onclick="clearNoteForm()">پاک‌کردن فرم</button>
+        </div>
+        <div id="noteMsg"></div>
+      </div>
+      <div class="card">
+        <h2>یادداشت‌های من</h2>
+        <div id="notesList">در حال دریافت اطلاعات...</div>
+      </div>
+    </section>
 
-<div class="card" id="createCard">
-<h2>ثبت تعهد جدید</h2>
-
-<input id="title" placeholder="عنوان تعهد">
-<textarea id="description" placeholder="شرح تعهد"></textarea>
-
-<label class="muted">مسئول انجام تعهد</label>
-<select id="assignee">
-<option value="">انتخاب همکار</option>
-</select>
-
-<label class="muted">اولویت</label>
-<select id="priority">
-<option value="low">کم</option>
-<option value="normal" selected>عادی</option>
-<option value="high">مهم</option>
-<option value="urgent">فوری</option>
-</select>
-
-<label class="muted">تاریخ سررسید (شمسی)</label>
-<input id="dueDate" type="text" inputmode="numeric" placeholder="۱۴۰۵/۱۰/۱۵">
-
-<label class="muted">ساعت سررسید</label>
-<input id="dueTime" type="time" value="15:00">
-
-<button onclick="createCommitment()">ثبت تعهد</button>
-<p id="createMessage" class="message"></p>
-</div>
-
-<div class="card">
-<h2>فهرست تعهدات</h2>
-<div id="commitmentList">در حال دریافت اطلاعات...</div>
-<button class="secondary" onclick="loadCommitments()">بروزرسانی فهرست</button>
-</div>
-</div>
-
-<!-- یادداشت‌ها -->
-<div id="notesPage" class="page">
-<div class="card">
-<h2>یادداشت‌های شخصی</h2>
-<p>بخش یادداشت‌های شخصی در مرحله بعد به ساترا اضافه می‌شود.</p>
-<p class="muted">این بخش فعلاً آماده استفاده نیست.</p>
-</div>
-</div>
-
-<!-- حساب کاربری -->
-<div id="accountPage" class="page">
-<div class="card">
-<h2>حساب کاربری</h2>
-<p id="accountEmail" class="muted"></p>
-<p id="accountRole"></p>
-<button class="secondary" onclick="logout()">خروج از حساب</button>
-</div>
-</div>
-
-</section>
+    <section id="page-account" class="page hidden">
+      <div class="card">
+        <h2>حساب کاربری</h2>
+        <p id="accountName"></p>
+        <p id="accountEmail" class="muted"></p>
+        <p id="accountRole" class="muted"></p>
+        <hr>
+        <button class="primary full" onclick="refreshData()">بروزرسانی اطلاعات</button>
+        <button class="secondary full" onclick="logout()">خروج از حساب</button>
+      </div>
+    </section>
+  </section>
 </main>
 
-<!-- منوی ثابت -->
-<nav id="mainNav" class="nav hidden">
-<button class="active" data-page="dashboard" onclick="showPage('dashboard')">
-<span>⌂</span>داشبورد
-</button>
-<button data-page="commitments" onclick="showPage('commitments')">
-<span>☷</span>تعهدات
-</button>
-<button data-page="notes" onclick="showPage('notes')">
-<span>▤</span>یادداشت‌ها
-</button>
-<button data-page="account" onclick="showPage('account')">
-<span>◉</span>حساب من
-</button>
+<nav id="bottomNav" class="hidden">
+  <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>داشبورد</button>
+  <button data-page="commitments" onclick="showPage('commitments')"><span>▤</span>تعهدات</button>
+  <button data-page="notes" onclick="showPage('notes')"><span>✎</span>یادداشت‌ها</button>
+  <button data-page="account" onclick="showPage('account')"><span>♙</span>حساب</button>
 </nav>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="calendarModal" class="calendar hidden" onclick="calendarBackdrop(event)">
+  <div class="calendar-box">
+    <div class="cal-head">
+      <button onclick="changeMonth(-1)">ماه قبل</button>
+      <strong id="calTitle"></strong>
+      <button onclick="changeMonth(1)">ماه بعد</button>
+    </div>
+    <div class="cal-grid" id="calendarGrid"></div>
+    <button class="secondary full" onclick="closeCalendar()">بستن</button>
+  </div>
+</div>
 
 <script>
-const db=window.supabase.createClient(
-"https://vuosumwncrkxkgbarbbb.supabase.co",
-"sb_publishable__uY2bFmHjJYOEnsG6ouOrg_9XB8kztl"
-);
+const SUPABASE_URL = "https://vuosumwncrkxkgbarbbb.supabase.co";
+const SUPABASE_KEY = "sb_publishable__uY2bFmHjJYOEnsG6ouOrg_9XB8kztl";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let currentUser=null;
-let currentProfile=null;
-let isAdmin=false;
-let commitments=[];
+let currentUser = null;
+let profile = null;
+let isAdmin = false;
+let profiles = [];
+let commitments = [];
+let notes = [];
+let calendarTarget = null;
+let calendarYear = 0;
+let calendarMonth = 0;
 
+const faDigits = s => String(s).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const enDigits = s => String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+const $ = id => document.getElementById(id);
+
+function message(id,text,type=""){
+  const el=$(id);
+  if(!el)return;
+  el.className="msg "+type;
+  el.textContent=text;
+}
+function clearMessage(id){$(id).textContent="";$(id).className=""}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function priorityName(v){
+  return ({low:"کم",normal:"عادی",high:"مهم",urgent:"فوری"})[v]||v||"—";
+}
+function statusName(v){
+  return ({open:"باز",completed:"تکمیل‌شده",waiting:"در انتظار"})[v]||v||"—";
+}
+function reviewName(v){
+  return ({pending:"در انتظار بررسی",approved:"تأیید شده",rejected:"رد شده"})[v]||"بدون گزارش";
+}
+function localDateString(iso){
+  if(!iso)return "—";
+  const d=new Date(iso);
+  if(isNaN(d))return "—";
+  return new Intl.DateTimeFormat("fa-IR-u-ca-persian",{year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+}
+function jalaliParts(date){
+  const parts=new Intl.DateTimeFormat("en-u-ca-persian-nu-latn",{
+    year:"numeric",month:"numeric",day:"numeric"
+  }).formatToParts(date);
+  const out={};
+  parts.forEach(p=>{if(p.type!=="literal")out[p.type]=Number(p.value)});
+  return out;
+}
+function findGregorianDate(y,m,d){
+  const start=new Date(y+621,0,1);
+  for(let i=0;i<370;i++){
+    const x=new Date(start);
+    x.setDate(start.getDate()+i);
+    const p=jalaliParts(x);
+    if(p.year===y&&p.month===m&&p.day===d)return x;
+  }
+  throw new Error("تبدیل تاریخ شمسی ممکن نشد");
+}
+function jalaliToISO(jdate,time){
+  if(!jdate)return null;
+  const nums=enDigits(jdate).split(/[\/\-]/).map(Number);
+  if(nums.length!==3||nums.some(n=>!Number.isFinite(n)))throw new Error("تاریخ شمسی معتبر نیست");
+  const [y,m,d]=nums;
+  if(m<1||m>12||d<1||d>31)throw new Error("تاریخ شمسی معتبر نیست");
+  const g=findGregorianDate(y,m,d);
+  const t=time||"00:00";
+  const [hh,mm]=t.split(":").map(Number);
+  g.setHours(hh||0,mm||0,0,0);
+  return g.toISOString();
+}
 function showPage(name){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(name+"Page").classList.add("active");
-
-document.querySelectorAll(".nav button").forEach(b=>{
-b.classList.toggle("active",b.dataset.page===name);
-});
-
-window.scrollTo(0,0);
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  $("page-"+name).classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===name);
+  });
+  if(name==="dashboard")renderDashboard();
+  if(name==="commitments")renderCommitments();
+  if(name==="notes")renderNotes();
 }
-
-function toEnglishDigits(value){
-return String(value)
-.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
-.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+function openCalendar(target){
+  calendarTarget=target;
+  const current=$(target).value;
+  if(current){
+    const a=enDigits(current).split("/").map(Number);
+    calendarYear=a[0];calendarMonth=a[1];
+  }else{
+    const p=jalaliParts(new Date());
+    calendarYear=p.year;calendarMonth=p.month;
+  }
+  renderCalendar();
+  $("calendarModal").classList.remove("hidden");
 }
-
-function jalaliToGregorian(jy,jm,jd){
-jy=Number(jy);jm=Number(jm);jd=Number(jd);
-
-if(jy<1300||jy>1500||jm<1||jm>12||jd<1||
-jd>(jm<=6?31:jm<=11?30:30))return null;
-
-jy-=979;
-let days=365*jy+Math.floor(jy/33)*8+
-Math.floor((jy%33+3)/4)+78+jd;
-
-if(jm<=6)days+=(jm-1)*31;
-else days+=186+(jm-7)*30;
-
-let gy=1600+400*Math.floor(days/146097);
-days%=146097;
-let leap=true;
-
-if(days>=36525){
-days--;
-gy+=100*Math.floor(days/36524);
-days%=36524;
-if(days>=365)days++;else leap=false;
+function closeCalendar(){$("calendarModal").classList.add("hidden")}
+function calendarBackdrop(e){if(e.target.id==="calendarModal")closeCalendar()}
+function changeMonth(delta){
+  calendarMonth+=delta;
+  if(calendarMonth>12){calendarMonth=1;calendarYear++}
+  if(calendarMonth<1){calendarMonth=12;calendarYear--}
+  renderCalendar();
 }
-
-gy+=4*Math.floor(days/1461);
-days%=1461;
-
-if(days>=366){
-leap=false;
-days--;
-gy+=Math.floor(days/365);
-days%=365;
-}
-
-const monthDays=[0,31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
-let gm=1;
-
-while(gm<=12&&days>=monthDays[gm]){
-days-=monthDays[gm];
-gm++;
-}
-
-return [gy,gm,days+1];
-}
-
-function formatJalali(value){
-if(!value)return "تعیین نشده";
-return new Date(value).toLocaleString("fa-IR",{
-calendar:"persian",
-year:"numeric",
-month:"2-digit",
-day:"2-digit",
-hour:"2-digit",
-minute:"2-digit",
-hour12:false
-});
+function renderCalendar(){
+  const names=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+  $("calTitle").textContent=names[calendarMonth-1]+" "+faDigits(calendarYear);
+  const grid=$("calendarGrid");
+  grid.innerHTML="";
+  ["ش","ی","د","س","چ","پ","ج"].forEach(x=>{
+    const el=document.createElement("div");
+    el.className="cal-week";el.textContent=x;grid.appendChild(el);
+  });
+  const first=findGregorianDate(calendarYear,calendarMonth,1);
+  const offset=(first.getDay()+1)%7;
+  const start=new Date(first);
+  start.setDate(first.getDate()-offset);
+  const selected=calendarTarget?enDigits($(calendarTarget).value):"";
+  for(let i=0;i<42;i++){
+    const dt=new Date(start);
+    dt.setDate(start.getDate()+i);
+    const p=jalaliParts(dt);
+    const el=document.createElement("div");
+    el.className="cal-day";
+    if(p.month!==calendarMonth)el.classList.add("other");
+    if(selected===`${p.year}/${String(p.month).padStart(2,"0")}/${String(p.day).padStart(2,"0")}`)el.classList.add("selected");
+    el.textContent=faDigits(p.day);
+    el.onclick=()=>{
+      $(calendarTarget).value=faDigits(p.year+"/"+String(p.month).padStart(2,"0")+"/"+String(p.day).padStart(2,"0"));
+      closeCalendar();
+    };
+    grid.appendChild(el);
+  }
 }
 
 async function login(){
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-const msg=document.getElementById("loginMessage");
-
-msg.textContent="در حال ورود...";
-
-const {data,error}=await db.auth.signInWithPassword({email,password});
-
-if(error){
-msg.textContent="خطا در ورود: "+error.message;
-return;
+  clearMessage("loginMsg");
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  if(!email||!password){message("loginMsg","ایمیل و رمز عبور را وارد کن","error");return}
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error){message("loginMsg",error.message,"error");return}
+  await startApp(data.user);
 }
-
-await startApp(data.user);
-}
-
-async function startApp(user){
-currentUser=user;
-
-const {data:profile,error}=await db.from("profiles")
-.select("id,display_name,role")
-.eq("id",user.id)
-.single();
-
-if(error){
-document.getElementById("loginMessage").textContent=
-"خطا در دریافت پروفایل: "+error.message;
-return;
-}
-
-currentProfile=profile;
-isAdmin=String(profile.role).trim().toLowerCase()==="admin";
-
-document.getElementById("loginBox").classList.add("hidden");
-document.getElementById("appBox").classList.remove("hidden");
-document.getElementById("mainNav").classList.remove("hidden");
-
-document.getElementById("welcomeText").textContent=
-"خوش آمدید، "+(profile.display_name||"کاربر ساترا");
-
-document.getElementById("accountEmail").textContent=user.email||"";
-document.getElementById("accountRole").textContent=
-isAdmin?"نقش: مدیر":"نقش: همکار";
-
-if(!isAdmin){
-document.getElementById("createCard").classList.add("hidden");
-}
-
-showPage("dashboard");
-
-if(isAdmin)await loadPeople();
-await loadCommitments();
-}
-
-async function loadPeople(){
-const select=document.getElementById("assignee");
-
-const {data,error}=await db.from("profiles")
-.select("id,display_name")
-.order("display_name");
-
-if(error){
-document.getElementById("createMessage").textContent=
-"خطا در دریافت همکاران: "+error.message;
-return;
-}
-
-select.innerHTML='<option value="">انتخاب همکار</option>';
-
-(data||[]).forEach(p=>{
-const option=document.createElement("option");
-option.value=p.id;
-option.textContent=p.display_name||p.id;
-select.appendChild(option);
-});
-}
-
-async function createCommitment(){
-const msg=document.getElementById("createMessage");
-const title=document.getElementById("title").value.trim();
-const description=document.getElementById("description").value.trim();
-const assigned_to=document.getElementById("assignee").value;
-const priority=document.getElementById("priority").value;
-const dateText=toEnglishDigits(document.getElementById("dueDate").value.trim());
-const timeText=document.getElementById("dueTime").value;
-
-if(!title||!assigned_to){
-msg.textContent="عنوان و مسئول انجام تعهد را وارد کنید.";
-return;
-}
-
-let due_at=null;
-
-if(dateText){
-const parts=dateText.split("/");
-if(parts.length!==3||!timeText){
-msg.textContent="تاریخ و ساعت را درست وارد کنید.";
-return;
-}
-
-const date=jalaliToGregorian(parts[0],parts[1],parts[2]);
-
-if(!date){
-msg.textContent="تاریخ شمسی معتبر نیست.";
-return;
-}
-
-const [hour,minute]=timeText.split(":").map(Number);
-const localDate=new Date(date[0],date[1]-1,date[2],hour,minute);
-due_at=localDate.toISOString();
-}
-
-msg.textContent="در حال ثبت...";
-
-const {error}=await db.from("commitments").insert({
-created_by:currentUser.id,
-assigned_to,
-title,
-description,
-priority,
-due_at,
-status:"open"
-});
-
-if(error){
-msg.textContent="خطا در ثبت: "+error.message;
-return;
-}
-
-msg.textContent="تعهد با موفقیت ثبت شد.";
-
-document.getElementById("title").value="";
-document.getElementById("description").value="";
-document.getElementById("assignee").value="";
-document.getElementById("dueDate").value="";
-document.getElementById("dueTime").value="15:00";
-
-await loadCommitments();
-}
-
-async function loadCommitments(){
-const list=document.getElementById("commitmentList");
-list.textContent="در حال دریافت اطلاعات...";
-
-let query=db.from("commitments")
-.select("id,title,description,priority,status,due_at,assigned_to,created_at")
-.order("created_at",{ascending:false});
-
-if(!isAdmin){
-query=query.eq("assigned_to",currentUser.id);
-}
-
-const {data,error}=await query;
-
-if(error){
-list.textContent="خطا در دریافت تعهدات: "+error.message;
-return;
-}
-
-commitments=data||[];
-
-const priorities={low:"کم",normal:"عادی",high:"مهم",urgent:"فوری"};
-
-list.innerHTML="";
-
-if(!commitments.length){
-list.textContent="هنوز تعهدی ثبت نشده است.";
-}else{
-commitments.forEach(c=>{
-const item=document.createElement("div");
-item.className="item";
-
-const title=document.createElement("strong");
-title.textContent=c.title;
-
-const detail=document.createElement("p");
-detail.textContent=c.description||"";
-
-const info=document.createElement("p");
-info.className="muted";
-info.textContent="اولویت: "+(priorities[c.priority]||c.priority||"-")+
-" | وضعیت: "+(c.status||"-");
-
-const due=document.createElement("p");
-due.className="muted";
-due.textContent="سررسید: "+formatJalali(c.due_at);
-
-item.append(title,detail,info,due);
-list.appendChild(item);
-});
-}
-
-updateDashboard();
-}
-
-function updateDashboard(){
-const total=commitments.length;
-const open=commitments.filter(c=>c.status==="open").length;
-const done=commitments.filter(c=>c.status==="completed"||c.status==="done").length;
-const mine=commitments.filter(c=>c.assigned_to===currentUser.id).length;
-
-document.getElementById("totalCount").textContent=total;
-document.getElementById("openCount").textContent=open;
-document.getElementById("doneCount").textContent=done;
-document.getElementById("myCount").textContent=mine;
-
-const recent=document.getElementById("recentList");
-recent.innerHTML="";
-
-if(!commitments.length){
-recent.textContent="هنوز تعهدی ثبت نشده است.";
-return;
-}
-
-commitments.slice(0,3).forEach(c=>{
-const item=document.createElement("div");
-item.className="item";
-
-const title=document.createElement("strong");
-title.textContent=c.title;
-
-const date=document.createElement("p");
-date.className="muted";
-date.textContent="سررسید: "+formatJalali(c.due_at);
-
-item.append(title,date);
-recent.appendChild(item);
-});
-}
-
 async function logout(){
-await db.auth.signOut();
-location.reload();
+  await db.auth.signOut();
+  currentUser=null;profile=null;isAdmin=false;
+  $("appBox").classList.add("hidden");
+  $("bottomNav").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+}
+async function startApp(user){
+  currentUser=user;
+  const {data:pr,error}=await db.from("profiles")
+    .select("id,display_name,role").eq("id",user.id).maybeSingle();
+  if(error){alert("خطا در دریافت پروفایل: "+error.message);return}
+  if(!pr){alert("برای این حساب کاربری در جدول profiles پروفایل ثبت نشده است.");return}
+  profile=pr;
+  isAdmin=String(pr.role||"").trim().toLowerCase()==="admin";
+
+  $("loginBox").classList.add("hidden");
+  $("appBox").classList.remove("hidden");
+  $("bottomNav").classList.remove("hidden");
+  $("userBadge").textContent=pr.display_name||"کاربر";
+  $("welcome").textContent="سلام، "+(pr.display_name||"کاربر");
+  $("accountName").textContent="نام: "+(pr.display_name||"—");
+  $("accountEmail").textContent="ایمیل: "+user.email;
+  $("accountRole").textContent="نقش: "+(isAdmin?"مدیر":"همکار");
+  $("createCard").classList.toggle("hidden",!isAdmin);
+
+  if(isAdmin)await loadProfiles();
+  await refreshData();
+  showPage("dashboard");
+}
+async function loadProfiles(){
+  const {data,error}=await db.from("profiles")
+    .select("id,display_name,role").order("display_name");
+  if(error){console.error(error);return}
+  profiles=data||[];
+  const select=$("cAssignee");
+  select.innerHTML="";
+  profiles.filter(p=>p.id!==currentUser.id).forEach(p=>{
+    const op=document.createElement("option");
+    op.value=p.id;op.textContent=p.display_name||p.id;
+    select.appendChild(op);
+  });
+  if(!select.options.length){
+    const op=document.createElement("option");
+    op.value="";op.textContent="ابتدا باید حساب همکار ایجاد شود";
+    select.appendChild(op);
+  }
+}
+async function refreshData(){
+  await loadAll();
+  await loadNotes();
+  renderDashboard();
+}
+async function loadAll(){
+  let query=db.from("commitments").select("*").order("created_at",{ascending:false});
+  if(!isAdmin)query=query.eq("assigned_to",currentUser.id);
+  const {data,error}=await query;
+  if(error){$("commitmentList").textContent="خطا: "+error.message;return}
+  commitments=data||[];
+  renderCommitments();
+  renderDashboard();
+}
+async function createCommitment(){
+  clearMessage("createMsg");
+  const title=$("cTitle").value.trim();
+  if(!title){message("createMsg","عنوان تعهد را وارد کن","error");return}
+  const assigned=$("cAssignee").value;
+  if(!assigned){message("createMsg","ابتدا حساب همکار را ایجاد کن","error");return}
+  let due=null;
+  try{due=jalaliToISO($("cDate").value,$("cTime").value)}
+  catch(e){message("createMsg",e.message,"error");return}
+  const payload={
+    created_by:currentUser.id,assigned_to:assigned,
+    title,description:$("cDescription").value.trim(),
+    priority:$("cPriority").value,due_at:due,status:"open"
+  };
+  const {error}=await db.from("commitments").insert(payload);
+  if(error){message("createMsg","ثبت انجام نشد: "+error.message,"error");return}
+  $("cTitle").value="";$("cDescription").value="";$("cDate").value="";
+  message("createMsg","تعهد با موفقیت ثبت شد","good");
+  await loadAll();
+}
+function personName(id){
+  const p=profiles.find(x=>x.id===id);
+  return p?.display_name||"همکار";
+}
+function renderCommitments(){
+  const box=$("commitmentList");
+  if(!commitments.length){box.textContent="هنوز تعهدی ثبت نشده است.";return}
+  box.innerHTML=commitments.map(c=>{
+    const report=c.response_text?`
+      <hr><b>گزارش همکار:</b>
+      <p>${safe(c.response_text)}</p>
+      <span class="tag">${reviewName(c.review_status)}</span>
+      ${c.review_note?`<p><b>یادداشت مدیر:</b> ${safe(c.review_note)}</p>`:""}
+    `:"";
+    const responseForm=!isAdmin&&c.status!=="completed"?`
+      <label>ثبت گزارش انجام تعهد</label>
+      <textarea id="response-${c.id}" placeholder="گزارش کار انجام‌شده"></textarea>
+      <button class="primary" onclick="submitResponse('${c.id}')">ارسال گزارش</button>
+    `:"";
+    const reviewButtons=isAdmin&&c.response_text&&c.review_status==="pending"?`
+      <label>یادداشت بررسی مدیر (اختیاری)</label>
+      <textarea id="review-${c.id}" placeholder="توضیح مدیر"></textarea>
+      <div class="actions">
+        <button class="success" onclick="reviewResponse('${c.id}','approved')">تأیید گزارش</button>
+        <button class="danger" onclick="reviewResponse('${c.id}','rejected')">رد گزارش</button>
+      </div>
+    `:"";
+    return `<div class="item">
+      <div class="item-top"><b>${safe(c.title)}</b><span class="tag">${priorityName(c.priority)}</span></div>
+      <p>${safe(c.description||"بدون توضیحات")}</p>
+      <div class="muted">مسئول: ${safe(personName(c.assigned_to))}</div>
+      <div class="muted">سررسید: ${safe(localDateString(c.due_at))}</div>
+      <div class="actions">
+        <span class="tag ${c.status==="completed"?"green":""}">${statusName(c.status)}</span>
+      </div>
+      ${report}${responseForm}${reviewButtons}
+    </div>`;
+  }).join("");
+}
+async function submitResponse(id){
+  const value=$("response-"+id).value.trim();
+  if(!value){alert("متن گزارش را وارد کن");return}
+  const {error}=await db.rpc("submit_commitment_response",{
+    p_commitment_id:id,p_response_text:value
+  });
+  if(error){alert("ارسال گزارش ناموفق بود: "+error.message);return}
+  alert("گزارش برای مدیر ارسال شد.");
+  await loadAll();
+}
+async function reviewResponse(id,decision){
+  const note=$("review-"+id)?.value.trim()||"";
+  const {error}=await db.rpc("review_commitment_response",{
+    p_commitment_id:id,p_decision:decision,p_note:note
+  });
+  if(error){alert("بررسی گزارش ناموفق بود: "+error.message);return}
+  alert(decision==="approved"?"گزارش تأیید شد.":"گزارش رد شد.");
+  await loadAll();
+}
+
+async function loadNotes(){
+  const {data,error}=await db.from("personal_tasks").select("*")
+    .eq("user_id",currentUser.id).order("created_at",{ascending:false});
+  if(error){$("notesList").textContent="خطا: "+error.message;return}
+  notes=data||[];
+  renderNotes();
+  renderDashboard();
+}
+async function saveNote(){
+  clearMessage("noteMsg");
+  const title=$("nTitle").value.trim();
+  if(!title){message("noteMsg","عنوان یادداشت را وارد کن","error");return}
+  let due=null,reminder=null;
+  try{
+    if($("nDate").value)due=jalaliToISO($("nDate").value,"23:59");
+    if($("nReminderDate").value){
+      reminder=jalaliToISO($("nReminderDate").value,$("nReminderTime").value||"09:00");
+    }
+  }catch(e){message("noteMsg",e.message,"error");return}
+  const payload={
+    user_id:currentUser.id,title,
+    category:$("nCategory").value.trim()||"عمومی",
+    content:$("nContent").value.trim(),
+    status:$("nStatus").value,due_at:due,reminder_at:reminder,
+    updated_at:new Date().toISOString()
+  };
+  const id=$("noteId").value;
+  let result;
+  if(id)result=await db.from("personal_tasks").update(payload).eq("id",id).eq("user_id",currentUser.id);
+  else result=await db.from("personal_tasks").insert(payload);
+  if(result.error){message("noteMsg","ذخیره ناموفق بود: "+result.error.message,"error");return}
+  clearNoteForm();
+  message("noteMsg","یادداشت ذخیره شد","good");
+  await loadNotes();
+}
+function clearNoteForm(){
+  $("noteId").value="";$("nTitle").value="";$("nCategory").value="عمومی";
+  $("nContent").value="";$("nStatus").value="open";
+  $("nDate").value="";$("nReminderDate").value="";$("nReminderTime").value="";
+  $("noteFormTitle").textContent="یادداشت شخصی جدید";
+}
+function editNote(id){
+  const n=notes.find(x=>x.id===id);if(!n)return;
+  $("noteId").value=n.id;$("nTitle").value=n.title||"";
+  $("nCategory").value=n.category||"عمومی";
+  $("nContent").value=n.content||"";
+  $("nStatus").value=n.status||"open";
+  $("nDate").value=n.due_at?faDateFromISO(n.due_at):"";
+  $("nReminderDate").value=n.reminder_at?faDateFromISO(n.reminder_at):"";
+  $("nReminderTime").value=n.reminder_at?new Date(n.reminder_at).toTimeString().slice(0,5):"";
+  $("noteFormTitle").textContent="ویرایش یادداشت";
+  showPage("notes");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function faDateFromISO(iso){
+  const p=jalaliParts(new Date(iso));
+  return faDigits(p.year+"/"+String(p.month).padStart(2,"0")+"/"+String(p.day).padStart(2,"0"));
+}
+async function deleteNote(id){
+  if(!confirm("این یادداشت حذف شود؟"))return;
+  const {error}=await db.from("personal_tasks").delete().eq("id",id).eq("user_id",currentUser.id);
+  if(error){alert("حذف ناموفق بود: "+error.message);return}
+  await loadNotes();
+}
+function renderNotes(){
+  const box=$("notesList");
+  if(!notes.length){box.textContent="هنوز یادداشتی ثبت نکرده‌ای.";return}
+  box.innerHTML=notes.map(n=>`
+    <div class="item">
+      <div class="item-top"><b>${safe(n.title)}</b>
+        <span class="tag ${n.status==="completed"?"green":n.status==="waiting"?"orange":""}">${statusName(n.status)}</span>
+      </div>
+      <div class="muted">دسته: ${safe(n.category||"عمومی")}</div>
+      <p>${safe(n.content||"")}</p>
+      <div class="muted">سررسید: ${safe(localDateString(n.due_at))}</div>
+      <div class="actions">
+        <button class="secondary" onclick="editNote('${n.id}')">ویرایش</button>
+        <button class="danger" onclick="deleteNote('${n.id}')">حذف</button>
+      </div>
+    </div>
+  `).join("");
+}
+function renderDashboard(){
+  if(!currentUser)return;
+  const total=commitments.length;
+  const done=commitments.filter(c=>c.status==="completed").length;
+  const pending=commitments.filter(c=>c.review_status==="pending"&&c.response_text).length;
+  $("statTotal").textContent=faDigits(total);
+  $("statOpen").textContent=faDigits(total-done);
+  $("statDone").textContent=faDigits(done);
+  $("statPending").textContent=faDigits(pending);
+  $("todayText").textContent=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{dateStyle:"full"}).format(new Date());
+  $("dashboardLatest").innerHTML=commitments.slice(0,3).map(c=>
+    `<div class="item"><b>${safe(c.title)}</b><div class="muted">${safe(statusName(c.status))} · ${safe(localDateString(c.due_at))}</div></div>`
+  ).join("")||"تعهدی ثبت نشده است.";
+  $("dashboardNotes").innerHTML=notes.slice(0,3).map(n=>
+    `<div class="item"><b>${safe(n.title)}</b><div class="muted">${safe(n.category||"عمومی")} · ${safe(statusName(n.status))}</div></div>`
+  ).join("")||"یادداشتی ثبت نشده است.";
 }
 
 async function checkSession(){
-const {data}=await db.auth.getSession();
-if(data.session)await startApp(data.session.user);
+  const {data,error}=await db.auth.getSession();
+  if(error){console.error(error);return}
+  if(data.session)await startApp(data.session.user);
 }
-
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    $("appBox").classList.add("hidden");
+    $("bottomNav").classList.add("hidden");
+    $("loginBox").classList.remove("hidden");
+  }
+});
 checkSession();
-
-if("serviceWorker" in navigator){
-navigator.serviceWorker.register("./sw.js");
-}
 </script>
 </body>
 </html>
+
