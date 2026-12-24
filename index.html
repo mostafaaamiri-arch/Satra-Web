@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b62">
+<meta name="description" content="سامانه مدیریت کارها و تعهدات">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>ساترا | مدیریت تعهدات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#243047;font-family:Tahoma,Arial,sans-serif}
+header{background:#173b62;color:white;padding:24px 18px}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;color:#d7e5f4;font-size:13px}
+main{max-width:650px;margin:auto;padding:20px 15px}
+.welcome{margin:5px 0 20px;font-size:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.stat,.item{background:white;border-radius:13px;padding:17px;box-shadow:0 2px 9px #152b4610}
+.stat span{font-size:13px;color:#718096}
+.stat strong{display:block;font-size:25px;margin-top:9px;color:#173b62}
+h2{font-size:17px;margin:22px 0 12px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{border:1px solid #e7ebf1;min-height:105px}
+.item b{display:block;font-size:15px;margin:8px 0}
+.item small{color:#718096;font-size:12px}
+.symbol{font-size:23px}
+footer{text-align:center;color:#8793a5;font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>ساترا</h1>
+<p>سامانه مدیریت کارها و تعهدات</p>
+</header>
+<main>
+<div class="welcome">خوش آمدید 👋</div>
+<div class="stats">
+<div class="stat"><span>تعهدات باز</span><strong>۰</strong></div>
+<div class="stat"><span>در انتظار پاسخ</span><strong>۰</strong></div>
+</div>
+<h2>فضای کاری من</h2>
+<div class="menu">
+<div class="item"><div class="symbol">📝</div><b>دفتر من</b><small>یادداشت‌ها و کارهای شخصی</small></div>
+<div class="item"><div class="symbol">📋</div><b>تعهدات</b><small>ایجاد و پیگیری تعهدات</small></div>
+<div class="item"><div class="symbol">📥</div><b>صندوق پاسخ‌ها</b><small>بررسی پاسخ همکاران</small></div>
+<div class="item"><div class="symbol">📊</div><b>سوابق و گزارش‌ها</b><small>تاریخچه و گزارش عملکرد</small></div>
+</div>
+</main>
+<footer>ساترا | نسخه اولیه</footer>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
+</body>
+</html>
