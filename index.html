@@ -1,58 +1,117 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b62">
-<meta name="description" content="سامانه مدیریت کارها و تعهدات">
-<link rel="manifest" href="./manifest.webmanifest">
-<title>ساترا | مدیریت تعهدات</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f5f9;color:#243047;font-family:Tahoma,Arial,sans-serif}
-header{background:#173b62;color:white;padding:24px 18px}
-header h1{margin:0 0 8px;font-size:25px}
-header p{margin:0;color:#d7e5f4;font-size:13px}
-main{max-width:650px;margin:auto;padding:20px 15px}
-.welcome{margin:5px 0 20px;font-size:18px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
-.stat,.item{background:white;border-radius:13px;padding:17px;box-shadow:0 2px 9px #152b4610}
-.stat span{font-size:13px;color:#718096}
-.stat strong{display:block;font-size:25px;margin-top:9px;color:#173b62}
-h2{font-size:17px;margin:22px 0 12px}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{border:1px solid #e7ebf1;min-height:105px}
-.item b{display:block;font-size:15px;margin:8px 0}
-.item small{color:#718096;font-size:12px}
-.symbol{font-size:23px}
-footer{text-align:center;color:#8793a5;font-size:11px;padding:25px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <title>ساترا | مدیریت تعهدات</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3f5f9;color:#18283d;font-family:Tahoma,Arial,sans-serif}
+    header{background:#14243a;color:white;padding:25px 20px;border-radius:0 0 24px 24px}
+    header h1{margin:0 0 8px;font-size:25px}
+    header p{margin:0;color:#cbd5e1;font-size:13px}
+    main{max-width:520px;margin:25px auto;padding:0 16px}
+    .card{background:white;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 5px 20px #14243a0d}
+    h2{font-size:18px;margin:0 0 18px}
+    input{width:100%;padding:14px;margin:7px 0 13px;border:1px solid #dce2eb;border-radius:10px;font-size:15px}
+    button{width:100%;padding:14px;border:0;border-radius:10px;background:#176b87;color:white;font-size:15px;font-weight:bold}
+    button.secondary{background:#e8eef3;color:#24364b;margin-top:10px}
+    .hidden{display:none}
+    .message{font-size:13px;margin-top:14px;line-height:1.8}
+    .tile{padding:17px;background:#f3f6fa;border-radius:12px;margin:10px 0}
+    .muted{color:#64748b;font-size:13px}
+  </style>
 </head>
 <body>
 <header>
-<h1>ساترا</h1>
-<p>سامانه مدیریت کارها و تعهدات</p>
+  <h1>ساترا</h1>
+  <p>سامانه مدیریت تعهدات و پیگیری امور</p>
 </header>
+
 <main>
-<div class="welcome">خوش آمدید 👋</div>
-<div class="stats">
-<div class="stat"><span>تعهدات باز</span><strong>۰</strong></div>
-<div class="stat"><span>در انتظار پاسخ</span><strong>۰</strong></div>
-</div>
-<h2>فضای کاری من</h2>
-<div class="menu">
-<div class="item"><div class="symbol">📝</div><b>دفتر من</b><small>یادداشت‌ها و کارهای شخصی</small></div>
-<div class="item"><div class="symbol">📋</div><b>تعهدات</b><small>ایجاد و پیگیری تعهدات</small></div>
-<div class="item"><div class="symbol">📥</div><b>صندوق پاسخ‌ها</b><small>بررسی پاسخ همکاران</small></div>
-<div class="item"><div class="symbol">📊</div><b>سوابق و گزارش‌ها</b><small>تاریخچه و گزارش عملکرد</small></div>
-</div>
+  <section class="card" id="loginBox">
+    <h2>ورود به ساترا</h2>
+    <label>ایمیل</label>
+    <input id="email" type="email" placeholder="ایمیل حساب کاربری">
+    <label>رمز عبور</label>
+    <input id="password" type="password" placeholder="رمز عبور">
+    <button id="loginBtn" onclick="login()">ورود</button>
+    <p id="loginMessage" class="message"></p>
+  </section>
+
+  <section class="card hidden" id="homeBox">
+    <h2>خوش آمدید</h2>
+    <p id="userEmail" class="muted"></p>
+    <div class="tile">📋 تعهدات من</div>
+    <div class="tile">📥 صندوق پاسخ‌ها</div>
+    <div class="tile">📝 دفتر شخصی من</div>
+    <div class="tile">📊 سوابق و گزارش‌ها</div>
+    <button class="secondary" onclick="logout()">خروج از حساب</button>
+  </section>
 </main>
-<footer>ساترا | نسخه اولیه</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js");
+const SUPABASE_URL = "https://vuosumwncrkxkgbarbbb.supabase.co";
+const SUPABASE_KEY = "sb_publishable__uY2bFmHjJYOEnsG6ouOrg_9XB8kztl";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function login(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const msg = document.getElementById("loginMessage");
+  const btn = document.getElementById("loginBtn");
+
+  if(!email || !password){
+    msg.textContent = "ایمیل و رمز عبور را وارد کنید.";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "در حال ورود...";
+  msg.textContent = "";
+
+  const {data,error} = await db.auth.signInWithPassword({
+    email,
+    password
   });
+
+  btn.disabled = false;
+  btn.textContent = "ورود";
+
+  if(error){
+    msg.textContent = "ورود انجام نشد: " + error.message;
+    return;
+  }
+
+  showHome(data.user);
+}
+
+async function logout(){
+  await db.auth.signOut();
+  document.getElementById("homeBox").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+}
+
+function showHome(user){
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("homeBox").classList.remove("hidden");
+  document.getElementById("userEmail").textContent = user.email || "";
+}
+
+async function checkSession(){
+  const {data} = await db.auth.getSession();
+  if(data.session) showHome(data.session.user);
+}
+
+checkSession();
+
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("./sw.js");
 }
 </script>
 </body>
