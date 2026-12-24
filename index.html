@@ -70,16 +70,19 @@ function loadSupabaseLibrary(){
  return new Promise(resolve=>{
   if(window.supabase&&window.supabase.createClient){resolve(true);return}
   const sources=[
-   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
-   'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'
+   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+   'https://unpkg.com/@supabase/supabase-js@2'
   ];
   let i=0;
   const next=()=>{
    if(window.supabase&&window.supabase.createClient){resolve(true);return}
    if(i>=sources.length){resolve(false);return}
    const script=document.createElement('script');script.src=sources[i++];script.async=true;
-   script.onload=()=>{if(window.supabase&&window.supabase.createClient)resolve(true);else next()};
-   script.onerror=next;
+   let finished=false;
+   const fallback=()=>{if(finished)return;finished=true;clearTimeout(timer);next()};
+   const timer=setTimeout(fallback,12000);
+   script.onload=()=>{if(finished)return;finished=true;clearTimeout(timer);if(window.supabase&&window.supabase.createClient)resolve(true);else next()};
+   script.onerror=fallback;
    document.head.appendChild(script);
   };
   next();
