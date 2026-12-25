@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -19,6 +18,7 @@ label{display:block;color:#526174;margin:11px 0 6px}
 input,textarea,select{width:100%;padding:11px;border:1px solid var(--l);border-radius:9px;background:white;font:inherit}
 textarea{min-height:80px}
 button{font:inherit;border:0;border-radius:9px;padding:10px 13px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
 .primary{background:var(--b);color:white}
 .secondary{background:#edf2f7;color:#26384d}
 .success{background:#e7f6ed;color:var(--g)}
@@ -45,6 +45,10 @@ nav button.active{color:var(--b);font-weight:bold}
 .switch button{flex:1}
 .modal{position:fixed;inset:0;background:#0008;z-index:10;display:flex;align-items:center;justify-content:center;padding:12px}
 .modalbox{background:white;width:100%;max-width:600px;max-height:90vh;overflow:auto;border-radius:15px;padding:16px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;margin:2px}
+.tag-open{background:#e8f1ff;color:#245b9b}.tag-done{background:#e7f6ed;color:#16865b}.tag-pending{background:#fff5df;color:#946200}.tag-overdue{background:#fff0f1;color:#bd3948}
+@media(max-width:420px){.filters{grid-template-columns:1fr}.row{gap:6px}}
 </style>
 </head>
 <body>
@@ -107,7 +111,7 @@ nav button.active{color:var(--b);font-weight:bold}
 <option value="urgent">فوری</option>
 </select>
 </div>
-<div><label>تاریخ سررسید (میلادی)</label><input id="jobDate" type="date"></div>
+<div><label>تاریخ سررسید</label><input id="jobDate" type="date"></div>
 </div>
 <button id="createJobBtn" class="primary full">ثبت تعهد</button>
 <div id="jobMsg"></div>
@@ -115,6 +119,28 @@ nav button.active{color:var(--b);font-weight:bold}
 <div class="card">
 <h2>فهرست تعهدات</h2>
 <button id="refreshBtn" class="secondary">بروزرسانی</button>
+<div class="filters">
+<div>
+<label for="jobStatusFilter">وضعیت تعهد</label>
+<select id="jobStatusFilter">
+<option value="all">همه تعهدات</option>
+<option value="open">تعهدات باز</option>
+<option value="completed">تعهدات بسته‌شده</option>
+</select>
+</div>
+<div>
+<label for="jobDueFilter">وضعیت سررسید</label>
+<select id="jobDueFilter">
+<option value="all">همه سررسیدها</option>
+<option value="overdue">سررسید گذشته</option>
+<option value="today">سررسید امروز</option>
+<option value="upcoming">سررسید آینده</option>
+<option value="none">بدون سررسید</option>
+</select>
+</div>
+</div>
+<button id="exportExcelBtn" class="success full">دریافت خروجی Excel</button>
+<div id="exportMsg" class="muted"></div>
 <div id="jobList"></div>
 </div>
 </section>
@@ -178,6 +204,15 @@ let db=null,user=null,me=null,admin=false,people=[],jobs=[],tasks=[],authKind='l
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const persianDateTime=value=>{
+if(!value)return '—';
+const d=new Date(value);
+if(Number.isNaN(d.getTime()))return '—';
+return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{dateStyle:'short',timeStyle:'short'}).format(d);
+};
+const localDayStart=()=>{
+const d=new Date();d.setHours(0,0,0,0);return d.getTime();
+};
 
 function msg(id,t,k=''){
 let e=$(id);e.className='msg '+k;e.textContent=t;e.classList.remove('hidden');
@@ -195,6 +230,7 @@ hide('authMsg');
 }
 
 function status(s){return ({open:'باز',completed:'بسته‌شده',waiting:'در انتظار'})[s]||s||'—'}
+function statusBadge(s){const cls=s==='completed'?'tag-done':'tag-open';return `<span class="tag ${cls}">${status(s)}</span>`}
 function priority(s){return ({low:'کم',normal:'عادی',high:'مهم',urgent:'فوری'})[s]||s}
 
 function showPage(n){
@@ -313,26 +349,48 @@ await loadJobs();
 }catch(e){msg('jobMsg','ثبت ناموفق: '+e.message,'err')}
 }
 
+function getFilteredJobs(){
+const state=$('jobStatusFilter').value;
+const due=$('jobDueFilter').value;
+const today=localDayStart();
+const tomorrow=today+86400000;
+return jobs.filter(j=>{
+if(state==='open'&&j.status==='completed')return false;
+if(state==='completed'&&j.status!=='completed')return false;
+if(due==='none'&&j.due_at)return false;
+if(due!=='all'&&due!=='none'){
+if(!j.due_at)return false;
+const t=new Date(j.due_at).getTime();
+if(due==='overdue'&&!(t<today))return false;
+if(due==='today'&&!(t>=today&&t<tomorrow))return false;
+if(due==='upcoming'&&!(t>=tomorrow))return false;
+}
+return true;
+});
+}
+
 function renderJobs(){
-$('jobList').innerHTML=jobs.length?jobs.map(j=>`
+const shown=getFilteredJobs();
+$('jobList').innerHTML=shown.length?shown.map(j=>`
 <div class="item">
-<b>${esc(j.title)}</b> · ${status(j.status)}
+<b>${esc(j.title)}</b> ${statusBadge(j.status)} ${j.response_text&&j.review_status==='pending'?'<span class="tag tag-pending">گزارش در انتظار بررسی</span>':''}
 <p>${esc(j.description||'بدون شرح')}</p>
-<small>سررسید: ${j.due_at?new Date(j.due_at).toLocaleDateString('fa-IR'):'—'} | اولویت: ${priority(j.priority)}</small>
+<small>سررسید: ${persianDateTime(j.due_at)} | اولویت: ${priority(j.priority)}</small>
 <div class="actions"><button class="primary" data-job="${j.id}">بازکردن و عملیات</button></div>
-</div>`).join(''):'هنوز تعهدی ثبت نشده است.';
+</div>`).join(''):'تعهدی با این فیلترها پیدا نشد.';
 }
 
 function openDetail(id){
 selectedJob=jobs.find(j=>j.id===id);
 if(!selectedJob)return;
 let j=selectedJob,own=j.assigned_to===user.id;
-let html=`<h2>${esc(j.title)}</h2><p>${esc(j.description||'بدون شرح')}</p><p>وضعیت: ${status(j.status)} | اولویت: ${priority(j.priority)}</p>`;
+let html=`<h2>${esc(j.title)}</h2><p>${esc(j.description||'بدون شرح')}</p><p>وضعیت: ${status(j.status)} | اولویت: ${priority(j.priority)}</p><p>سررسید: ${persianDateTime(j.due_at)}</p>`;
 
-if(j.response_text)html+=`<b>گزارش همکار</b><p>${esc(j.response_text)}</p><p>وضعیت بررسی: ${j.review_status==='pending'?'در انتظار بررسی':j.review_status==='approved'?'تأیید شده':'رد شده'}</p>`;
+if(j.response_text)html+=`<b>گزارش انجام کار</b><p>${esc(j.response_text)}</p><p>وضعیت بررسی: ${j.review_status==='pending'?'در انتظار بررسی':j.review_status==='approved'?'تأیید شده':'رد شده'}</p>`;
 if(j.review_note)html+=`<p>نظر مدیر: ${esc(j.review_note)}</p>`;
 
-if(!admin&&own&&j.status!=='completed')html+=`
+/* هر مسئول انجام، از جمله مدیر در تعهدی که به خودش واگذار کرده، امکان ثبت گزارش دارد. */
+if(own&&j.status!=='completed')html+=`
 <label>گزارش انجام کار</label>
 <textarea id="responseText">${esc(j.response_text||'')}</textarea>
 <button id="sendResponseBtn" class="primary full">ارسال گزارش</button>`;
@@ -443,7 +501,7 @@ $('noteList').innerHTML=tasks.length?tasks.map(n=>`
 <div class="item">
 <b>${esc(n.title)}</b> · ${esc(n.category||'عمومی')}
 <p>${esc(n.content||'')}</p>
-<small>${status(n.status)}</small>
+<small>${status(n.status)}${n.due_at?' · سررسید: '+persianDateTime(n.due_at):''}</small>
 <div class="actions">
 <button data-edit="${n.id}" class="secondary">ویرایش</button>
 <button data-del="${n.id}" class="danger">حذف</button>
@@ -474,13 +532,98 @@ else await loadTasks();
 function renderHome(){
 let done=jobs.filter(j=>j.status==='completed').length;
 let pending=jobs.filter(j=>j.response_text&&j.review_status==='pending').length;
-$('today').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{dateStyle:'full'}).format(new Date());
+$('today').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{dateStyle:'full',timeStyle:'short'}).format(new Date());
 $('sTotal').textContent=jobs.length;
 $('sOpen').textContent=jobs.length-done;
 $('sDone').textContent=done;
 $('sPending').textContent=pending;
-$('homeJobs').innerHTML=jobs.slice(0,4).map(j=>`<div class="item">${esc(j.title)} · ${status(j.status)} <button data-job="${j.id}">بازکردن</button></div>`).join('')||'تعهدی نیست';
+$('homeJobs').innerHTML=jobs.slice(0,4).map(j=>`<div class="item">${esc(j.title)} ${statusBadge(j.status)} <button data-job="${j.id}">بازکردن</button></div>`).join('')||'تعهدی نیست';
 $('homeNotes').innerHTML=tasks.slice(0,4).map(n=>`<div class="item">${esc(n.title)}</div>`).join('')||'یادداشتی نیست';
+}
+
+function assigneeName(id){
+const p=people.find(x=>x.id===id);
+if(p)return p.display_name||'همکار';
+if(me&&me.id===id)return me.display_name||'من';
+return '—';
+}
+
+function excelDate(value){
+return value?persianDateTime(value):'—';
+}
+
+async function loadXlsxLibrary(){
+if(window.XLSX)return true;
+const sources=[
+'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'
+];
+for(const src of sources){
+try{
+const ok=await new Promise(resolve=>{
+const s=document.createElement('script');
+s.src=src;s.async=true;
+const timer=setTimeout(()=>resolve(false),12000);
+s.onload=()=>{clearTimeout(timer);resolve(!!window.XLSX)};
+s.onerror=()=>{clearTimeout(timer);resolve(false)};
+document.head.appendChild(s);
+});
+if(ok)return true;
+}catch(_){}
+}
+return false;
+}
+
+async function exportExcel(){
+const btn=$('exportExcelBtn');
+try{
+btn.disabled=true;
+$('exportMsg').textContent='در حال آماده‌سازی فایل Excel...';
+const ready=await loadXlsxLibrary();
+if(!ready)throw Error('کتابخانه Excel بارگذاری نشد؛ اتصال اینترنت به CDN را بررسی کن.');
+const openJobs=jobs.filter(j=>j.status!=='completed');
+const closedJobs=jobs.filter(j=>j.status==='completed');
+const headers=['عنوان تعهد','شرح','مسئول انجام','اولویت','وضعیت','تاریخ و ساعت سررسید','تاریخ ثبت','گزارش انجام','وضعیت بررسی','نظر مدیر'];
+const rowsFor=list=>[headers,...list.map(j=>[
+j.title||'',j.description||'',assigneeName(j.assigned_to),priority(j.priority),status(j.status),
+excelDate(j.due_at),excelDate(j.created_at),j.response_text||'',
+j.review_status==='pending'?'در انتظار بررسی':j.review_status==='approved'?'تأیید شده':j.review_status==='rejected'?'رد شده':'—',
+j.review_note||''
+])];
+const wb=XLSX.utils.book_new();
+const wsOpen=XLSX.utils.aoa_to_sheet(rowsFor(openJobs));
+const wsClosed=XLSX.utils.aoa_to_sheet(rowsFor(closedJobs));
+const now=new Date(),today=localDayStart();
+const overdue=jobs.filter(j=>j.status!=='completed'&&j.due_at&&new Date(j.due_at).getTime()<today).length;
+const summary=[
+['گزارش خلاصه ساترا','مقدار'],
+['تاریخ تهیه گزارش',persianDateTime(now.toISOString())],
+['نام کاربر',me?.display_name||''],
+['نقش',admin?'مدیر':'همکار'],
+['کل تعهدات',jobs.length],
+['تعهدات باز',openJobs.length],
+['تعهدات بسته‌شده',closedJobs.length],
+['در انتظار بررسی',jobs.filter(j=>j.response_text&&j.review_status==='pending').length],
+['تعهدات دارای سررسید گذشته',overdue]
+];
+const wsSummary=XLSX.utils.aoa_to_sheet(summary);
+for(const ws of [wsOpen,wsClosed,wsSummary]){
+ws['!views']=[{RTL:true}];
+}
+wsOpen['!cols']=[{wch:28},{wch:42},{wch:22},{wch:12},{wch:16},{wch:23},{wch:23},{wch:42},{wch:18},{wch:35}];
+wsClosed['!cols']=wsOpen['!cols'];
+wsSummary['!cols']=[{wch:34},{wch:28}];
+XLSX.utils.book_append_sheet(wb,wsOpen,'تعهدات باز');
+XLSX.utils.book_append_sheet(wb,wsClosed,'تعهدات بسته');
+XLSX.utils.book_append_sheet(wb,wsSummary,'خلاصه آماری');
+const stamp=new Intl.DateTimeFormat('en-CA-u-ca-gregory').format(new Date()).replaceAll('/','-');
+XLSX.writeFile(wb,'Satra-Commitments-'+stamp+'.xlsx');
+$('exportMsg').textContent='فایل Excel آماده شد.';
+}catch(e){
+$('exportMsg').textContent='خروجی ناموفق: '+(e.message||String(e));
+}finally{
+btn.disabled=false;
+}
 }
 
 function loadSupabaseLibrary(){
@@ -525,6 +668,9 @@ $('signupTab').onclick=()=>authMode('signup');
 $('authButton').onclick=authenticate;
 $('createJobBtn').onclick=createJob;
 $('refreshBtn').onclick=()=>refreshAll().catch(e=>alert(e.message));
+$('jobStatusFilter').onchange=renderJobs;
+$('jobDueFilter').onchange=renderJobs;
+$('exportExcelBtn').onclick=exportExcel;
 $('saveNoteBtn').onclick=saveNote;
 $('clearNoteBtn').onclick=clearNote;
 $('logoutBtn').onclick=logout;
@@ -581,3 +727,4 @@ else init();
 </script>
 </body>
 </html>
+
