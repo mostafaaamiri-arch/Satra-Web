@@ -1,4 +1,4 @@
-const CACHE_NAME = "satra-v2";
+const CACHE_NAME = "satra-v3";
 const BASE = "/Satra-Web/";
 
 const FILES_TO_CACHE = [
