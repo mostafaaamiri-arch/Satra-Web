@@ -1,5 +1,3 @@
-
-
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -9,424 +7,205 @@
 <title>ساترا</title>
 <style>
 :root{--n:#142b4a;--b:#2563a6;--bg:#f2f5f9;--l:#e1e7ef;--m:#718096;--g:#16865b;--r:#bd3948}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#182638;font:14px Tahoma,Arial;padding-bottom:75px}
-header{background:var(--n);color:white;padding:16px;display:flex;justify-content:space-between}
-header b{font-size:21px}
-main{max-width:720px;margin:auto;padding:13px}
-.card{background:white;border:1px solid var(--l);border-radius:14px;padding:15px;margin-bottom:12px}
-h2{font-size:17px;margin:0 0 13px}
-label{display:block;color:#526174;margin:11px 0 6px}
-input,textarea,select{width:100%;padding:11px;border:1px solid var(--l);border-radius:9px;background:white;font:inherit}
-textarea{min-height:80px}
-button{font:inherit;border:0;border-radius:9px;padding:10px 13px;cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}
-.primary{background:var(--b);color:white}
-.secondary{background:#edf2f7;color:#26384d}
-.success{background:#e7f6ed;color:var(--g)}
-.danger{background:#fff0f1;color:var(--r)}
-.full{width:100%;margin-top:12px}
-.hidden{display:none!important}
-.muted{color:var(--m);font-size:12px}
-.msg{padding:10px;border-radius:8px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4ff}
-.err{background:#fff0f1;color:var(--r)}
-.ok{background:#e7f6ed;color:var(--g)}
-.row{display:flex;gap:8px}
-.row>*{flex:1;min-width:0}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.stat,.item{background:#f5f7fa;padding:12px;border-radius:10px;margin:8px 0}
-.stat strong{display:block;font-size:22px;color:var(--n)}
-.item p{white-space:pre-wrap;line-height:1.7}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.actions button{font-size:12px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--l);display:grid;grid-template-columns:repeat(4,1fr);padding:7px;z-index:5}
-nav button{background:transparent;color:var(--m);font-size:12px}
-nav button.active{color:var(--b);font-weight:bold}
-.auth{max-width:430px;margin:28px auto}
-.switch{display:flex;gap:8px}
-.switch button{flex:1}
-.modal{position:fixed;inset:0;background:#0008;z-index:10;display:flex;align-items:center;justify-content:center;padding:12px}
-.modalbox{background:white;width:100%;max-width:600px;max-height:90vh;overflow:auto;border-radius:15px;padding:16px}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;margin:2px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#182638;font:14px Tahoma,Arial;padding-bottom:82px}
+header{background:var(--n);color:white;padding:16px;display:flex;justify-content:space-between;gap:10px;align-items:center}header b{font-size:21px}
+main{max-width:760px;margin:auto;padding:13px}.card{background:white;border:1px solid var(--l);border-radius:14px;padding:15px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 13px}label{display:block;color:#526174;margin:11px 0 6px}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--l);border-radius:9px;background:white;font:inherit;color:#182638}
+textarea{min-height:80px;resize:vertical}button{font:inherit;border:0;border-radius:9px;padding:10px 13px;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:var(--b);color:white}.secondary{background:#edf2f7;color:#26384d}.success{background:#e7f6ed;color:var(--g)}.danger{background:#fff0f1;color:var(--r)}.full{width:100%;margin-top:12px}
+.hidden{display:none!important}.muted{color:var(--m);font-size:12px}.msg{padding:10px;border-radius:8px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4ff}.err{background:#fff0f1;color:var(--r)}.ok{background:#e7f6ed;color:var(--g)}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat,.item{background:#f5f7fa;padding:12px;border-radius:10px;margin:8px 0}.stat strong{display:block;font-size:22px;color:var(--n)}
+.item p{white-space:pre-wrap;line-height:1.7;margin:8px 0}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--l);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 3px;z-index:5}
+nav button{background:transparent;color:var(--m);font-size:11px;padding:8px 2px}nav button.active{color:var(--b);font-weight:bold}
+.auth{max-width:430px;margin:28px auto}.switch{display:flex;gap:8px}.switch button{flex:1}
+.modal{position:fixed;inset:0;background:#0008;z-index:10;display:flex;align-items:center;justify-content:center;padding:12px}.modalbox{background:white;width:100%;max-width:600px;max-height:90vh;overflow:auto;border-radius:15px;padding:16px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;margin:2px}
 .tag-open{background:#e8f1ff;color:#245b9b}.tag-done{background:#e7f6ed;color:#16865b}.tag-pending{background:#fff5df;color:#946200}.tag-overdue{background:#fff0f1;color:#bd3948}
-@media(max-width:420px){.filters{grid-template-columns:1fr}.row{gap:6px}}
+.date-help{font-size:11px;color:var(--m);margin-top:4px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+@media(max-width:430px){.filters{grid-template-columns:1fr}.row{gap:6px}}
 </style>
 </head>
 <body>
-<header>
-<div><b>ساترا</b><br><small>مدیریت تعهدات و یادداشت‌ها</small></div>
-<small id="userLabel"></small>
-</header>
+<header><div><b>ساترا</b><br><small>مدیریت تعهدات، یادداشت‌ها و فعالیت‌ها</small></div><small id="userLabel"></small></header>
 <main>
 <section id="authBox" class="auth card">
-<h2 id="authTitle">ورود به ساترا</h2>
-<div class="switch">
-<button id="loginTab" class="primary" type="button">ورود</button>
-<button id="signupTab" class="secondary" type="button">ایجاد حساب همکار</button>
-</div>
-<div id="nameWrap" class="hidden">
-<label>نام و نام خانوادگی</label>
-<input id="fullName" placeholder="نام همکار">
-</div>
-<label>ایمیل</label>
-<input id="email" type="email" autocomplete="username">
-<label>رمز عبور</label>
-<input id="password" type="password" autocomplete="current-password">
-<button id="authButton" class="primary full" type="button">ورود</button>
-<div id="authMsg" class="msg hidden"></div>
-<p class="muted">حساب‌های تازه به‌صورت همکار ثبت می‌شوند.</p>
+<h2 id="authTitle">ورود به ساترا</h2><div class="switch"><button id="loginTab" class="primary" type="button">ورود</button><button id="signupTab" class="secondary" type="button">ایجاد حساب همکار</button></div>
+<div id="nameWrap" class="hidden"><label>نام و نام خانوادگی</label><input id="fullName" placeholder="نام همکار"></div>
+<label>ایمیل</label><input id="email" type="email" autocomplete="username"><label>رمز عبور</label><input id="password" type="password" autocomplete="current-password">
+<button id="authButton" class="primary full" type="button">ورود</button><div id="authMsg" class="msg hidden"></div><p class="muted">حساب‌های تازه به‌صورت همکار ثبت می‌شوند.</p>
 </section>
-
 <section id="appBox" class="hidden">
 <section id="page-home" class="page">
-<div class="card">
-<h2 id="welcome">داشبورد</h2>
-<div id="today" class="muted"></div>
-</div>
-<div class="card">
-<h2>خلاصه تعهدات</h2>
-<div class="stats">
-<div class="stat">کل<strong id="sTotal">۰</strong></div>
-<div class="stat">باز<strong id="sOpen">۰</strong></div>
-<div class="stat">بسته‌شده<strong id="sDone">۰</strong></div>
-<div class="stat">در انتظار بررسی<strong id="sPending">۰</strong></div>
-</div>
-</div>
-<div class="card"><h2>آخرین تعهدات</h2><div id="homeJobs"></div></div>
-<div class="card"><h2>یادداشت‌های اخیر</h2><div id="homeNotes"></div></div>
+<div class="card"><h2 id="welcome">داشبورد</h2><div id="today" class="muted"></div></div>
+<div class="card"><h2>خلاصه تعهدات</h2><div class="stats"><div class="stat">کل<strong id="sTotal">۰</strong></div><div class="stat">باز<strong id="sOpen">۰</strong></div><div class="stat">بسته‌شده<strong id="sDone">۰</strong></div><div class="stat">در انتظار بررسی<strong id="sPending">۰</strong></div></div></div>
+<div class="card"><h2>آخرین تعهدات</h2><div id="homeJobs"></div></div><div class="card"><h2>یادداشت‌های اخیر</h2><div id="homeNotes"></div></div><div class="card"><h2>فعالیت‌های اخیر</h2><div id="homeActivities"></div></div>
 </section>
-
 <section id="page-jobs" class="page hidden">
-<div class="card" id="newJobCard">
-<h2>ثبت تعهد</h2>
-<label>عنوان</label><input id="jobTitle">
-<label>شرح</label><textarea id="jobDescription"></textarea>
-<label>مسئول انجام</label><select id="jobAssignee"></select>
-<div class="row">
-<div>
-<label>اولویت</label>
-<select id="jobPriority">
-<option value="normal">عادی</option><option value="low">کم</option><option value="high">مهم</option><option value="urgent">فوری</option>
-</select>
-</div>
-<div><label>تاریخ سررسید</label><input id="jobDate" type="date"></div>
-</div>
-<button id="createJobBtn" class="primary full">ثبت تعهد</button>
-<div id="jobMsg"></div>
-</div>
-<div class="card">
-<h2>فهرست تعهدات</h2>
-<button id="refreshBtn" class="secondary">بروزرسانی</button>
-<div class="filters">
-<div><label for="jobStatusFilter">وضعیت تعهد</label>
-<select id="jobStatusFilter"><option value="all">همه تعهدات</option><option value="open">تعهدات باز</option><option value="completed">تعهدات بسته‌شده</option></select></div>
-<div><label for="jobDueFilter">وضعیت سررسید</label>
-<select id="jobDueFilter"><option value="all">همه سررسیدها</option><option value="overdue">سررسید گذشته</option><option value="today">سررسید امروز</option><option value="upcoming">سررسید آینده</option><option value="none">بدون سررسید</option></select></div>
-</div>
-<button id="exportExcelBtn" class="success full">دریافت خروجی Excel</button>
-<div id="exportMsg" class="muted"></div>
-<div id="jobList"></div>
-</div>
+<div class="card" id="newJobCard"><h2>ثبت تعهد</h2><label>عنوان</label><input id="jobTitle"><label>شرح</label><textarea id="jobDescription"></textarea><label>مسئول انجام</label><select id="jobAssignee"></select>
+<div class="row"><div><label>اولویت</label><select id="jobPriority"><option value="normal">عادی</option><option value="low">کم</option><option value="high">مهم</option><option value="urgent">فوری</option></select></div><div><label>تاریخ سررسید شمسی</label><input id="jobDate" class="jalali" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۵"><div class="date-help">نمونه: ۱۴۰۵/۰۹/۰۵</div></div></div>
+<button id="createJobBtn" class="primary full">ثبت تعهد</button><div id="jobMsg"></div></div>
+<div class="card"><h2>فهرست تعهدات</h2><button id="refreshBtn" class="secondary">بروزرسانی</button><div class="filters">
+<div><label>وضعیت تعهد</label><select id="jobStatusFilter"><option value="all">همه تعهدات</option><option value="open">تعهدات باز</option><option value="completed">تعهدات بسته‌شده</option></select></div>
+<div><label>وضعیت سررسید</label><select id="jobDueFilter"><option value="all">همه سررسیدها</option><option value="overdue">سررسید گذشته</option><option value="today">سررسید امروز</option><option value="upcoming">سررسید آینده</option><option value="none">بدون سررسید</option></select></div></div>
+<button id="exportExcelBtn" class="success full">دریافت خروجی Excel تعهدات</button><div id="exportMsg" class="muted"></div><div id="jobList"></div></div>
 </section>
-
 <section id="page-notes" class="page hidden">
-<div class="card">
-<h2>یادداشت شخصی</h2>
-<input id="noteId" type="hidden">
-<label>عنوان</label><input id="noteTitle">
-<label>دسته‌بندی</label><input id="noteCategory" value="عمومی">
-<label>متن</label><textarea id="noteContent"></textarea>
+<div class="card"><h2>یادداشت شخصی</h2><input id="noteId" type="hidden"><label>عنوان</label><input id="noteTitle"><label>دسته‌بندی</label><input id="noteCategory" value="عمومی"><label>متن</label><textarea id="noteContent"></textarea>
 <label>وضعیت</label><select id="noteStatus"><option value="open">باز</option><option value="waiting">در انتظار</option><option value="completed">انجام‌شده</option></select>
-<label>سررسید (اختیاری)</label><input id="noteDate" type="date">
-<div class="actions"><button id="saveNoteBtn" class="primary">ذخیره</button><button id="clearNoteBtn" class="secondary">فرم جدید</button></div>
-<div id="noteMsg"></div>
-</div>
-<div class="card"><h2>یادداشت‌های من</h2><div id="noteList"></div></div>
+<div class="row"><div><label>سررسید شمسی</label><input id="noteDate" class="jalali" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۵"></div><div><label>ساعت یادآوری</label><input id="noteReminder" type="time"></div></div>
+<div class="actions"><button id="saveNoteBtn" class="primary">ذخیره</button><button id="clearNoteBtn" class="secondary">فرم جدید</button></div><div id="noteMsg"></div></div>
+<div class="card"><h2>یادداشت‌های من</h2><input id="noteSearch" placeholder="جستجو در عنوان، متن و دسته‌بندی"><div class="filters">
+<div><label>وضعیت</label><select id="noteStateFilter"><option value="all">همه</option><option value="open">باز</option><option value="waiting">در انتظار</option><option value="completed">انجام‌شده</option></select></div>
+<div><label>سررسید</label><select id="noteDueFilter"><option value="all">همه</option><option value="overdue">گذشته</option><option value="today">امروز</option><option value="upcoming">آینده</option><option value="none">بدون سررسید</option></select></div>
+<div><label>دسته‌بندی</label><select id="noteCategoryFilter"><option value="all">همه دسته‌ها</option></select></div>
+<div><label>مرتب‌سازی</label><select id="noteSort"><option value="newest">جدیدترین ثبت</option><option value="oldest">قدیمی‌ترین ثبت</option><option value="due">نزدیک‌ترین سررسید</option><option value="reminder">آخرین زمان یادآوری</option></select></div></div>
+<div class="actions"><button id="exportNotesBtn" class="success">خروجی همه یادداشت‌ها</button><button id="exportFilteredNotesBtn" class="secondary">خروجی فیلترشده</button></div><div id="noteList"></div></div>
 </section>
-
+<section id="page-activities" class="page hidden">
+<div class="card"><h2 id="activityFormTitle">ثبت فعالیت روزانه</h2><input id="activityId" type="hidden">
+<label>عنوان فعالیت</label><input id="activityTitle" placeholder="مثلاً جلسه بررسی برنامه تعمیرات"><label>دسته‌بندی</label><select id="activityCategory"><option>جلسه</option><option>بازدید</option><option>کار اداری</option><option>مطالعه و بررسی</option><option>پیگیری</option><option>آموزش</option><option>سایر</option></select>
+<label>تاریخ شمسی</label><input id="activityDate" class="jalali" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۵">
+<div class="row"><div><label>ساعت شروع</label><input id="activityStart" type="time"></div><div><label>ساعت پایان</label><input id="activityEnd" type="time"></div></div>
+<label>توضیح کوتاه (اختیاری)</label><textarea id="activityNotes" placeholder="توضیح مختصر"></textarea><div id="activityDuration" class="muted">مدت فعالیت: —</div>
+<div class="actions"><button id="saveActivityBtn" class="primary">ثبت فعالیت</button><button id="clearActivityBtn" class="secondary">فرم جدید</button></div><div id="activityMsg"></div></div>
+<div class="card"><div class="section-title"><h2>گزارش فعالیت‌ها</h2><button id="exportActivitiesBtn" class="success">خروجی Excel</button></div>
+<input id="activitySearch" placeholder="جستجو در عنوان، دسته‌بندی و توضیح"><div class="filters"><div><label>از تاریخ شمسی</label><input id="activityFrom" class="jalali" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۱"></div><div><label>تا تاریخ شمسی</label><input id="activityTo" class="jalali" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۳۰"></div><div><label>دسته‌بندی</label><select id="activityCategoryFilter"><option value="all">همه دسته‌ها</option><option>جلسه</option><option>بازدید</option><option>کار اداری</option><option>مطالعه و بررسی</option><option>پیگیری</option><option>آموزش</option><option>سایر</option></select></div></div>
+<div id="activitySummary" class="stats"></div><div id="activityList"></div></div>
+</section>
 <section id="page-account" class="page hidden">
-<div class="card">
-<h2>حساب کاربری</h2>
-<p id="accountName"></p><p id="accountEmail" class="muted"></p><p id="accountRole" class="muted"></p>
-<button id="logoutBtn" class="danger full">خروج</button>
-</div>
-<div id="adminUsersCard" class="card hidden">
-<h2>مدیریت کاربران</h2>
-<p class="muted">تغییر نقش کاربران فقط توسط مدیر انجام می‌شود.</p>
-<div id="peopleList"></div>
-<div id="peopleMsg"></div>
-</div>
+<div class="card"><h2>حساب کاربری</h2><p id="accountName"></p><p id="accountEmail" class="muted"></p><p id="accountRole" class="muted"></p>
+<h2>اعلان‌ها</h2><p id="notificationStatus" class="muted">اعلان‌های مرورگر غیرفعال است.</p><button id="enableNotificationsBtn" class="primary full">فعال‌سازی اعلان‌های این دستگاه</button><p class="muted">این مرحله مجوز اعلان‌های مرورگر را فعال می‌کند. اعلان هنگام بسته‌بودن کامل برنامه و اعلان واقعی APK به سرویس Push و تنظیمات سرور/Android نیاز دارد که جداگانه باید پیکربندی شود.</p>
+<button id="logoutBtn" class="danger full">خروج</button></div>
+<div id="adminUsersCard" class="card hidden"><h2>مدیریت کاربران</h2><p class="muted">تغییر نقش کاربران فقط توسط مدیر انجام می‌شود.</p><div id="peopleList"></div><div id="peopleMsg"></div></div>
 </section>
-</section>
-</main>
-
-<nav id="nav" class="hidden">
-<button data-page="home" class="active">⌂ خانه</button><button data-page="jobs">▤ تعهدات</button><button data-page="notes">✎ یادداشت‌ها</button><button data-page="account">♙ حساب</button>
-</nav>
-
+</section></main>
+<nav id="nav" class="hidden"><button data-page="home" class="active">⌂ خانه</button><button data-page="jobs">▤ تعهدات</button><button data-page="notes">✎ یادداشت‌ها</button><button data-page="activities">◷ فعالیت‌ها</button><button data-page="account">♙ حساب</button></nav>
 <div id="detailModal" class="modal hidden"><div class="modalbox"><button id="closeDetailBtn" class="secondary">بستن</button><div id="detailBody"></div></div></div>
-
 <script>
 'use strict';
 const SUPABASE_URL='https://vuosumwncrkxkgbarbbb.supabase.co';
 const KEY='sb_publishable__uY2bFmHjJYOEnsG6ouOrg_9XB8kztl';
-let db=null,user=null,me=null,admin=false,people=[],jobs=[],tasks=[],authKind='login',selectedJob=null;
+let db=null,user=null,me=null,admin=false,people=[],jobs=[],tasks=[],activities=[],authKind='login',selectedJob=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const faNumber=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
-/* تاریخ با تقویم شمسی و ارقام فارسی؛ گزینه‌های صریح برای جلوگیری از وابستگی به زبان دستگاه */
-function persianDateTime(value){
- if(!value)return '—';
- const d=new Date(value); if(Number.isNaN(d.getTime()))return '—';
- try{
-  return new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-arabext',{
-   year:'numeric',month:'2-digit',day:'2-digit',
-   hour:'2-digit',minute:'2-digit',hourCycle:'h23'
-  }).format(d);
- }catch(e){
-  try{return new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'short'}).format(d).replace(/\d/g,x=>'۰۱۲۳۴۵۶۷۸۹'[x]);}
-  catch(_){return d.toLocaleString('fa-IR').replace(/\d/g,x=>'۰۱۲۳۴۵۶۷۸۹'[x]);}
- }
+const enNumber=s=>String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function div(a,b){return Math.floor(a/b)}function mod(a,b){return a-Math.floor(a/b)*b}
+function jalaliToGregorian(jy,jm,jd){
+ jy+=1595;let days=-355668+365*jy+div(jy,33)*8+div(mod(jy,33)+3,4)+jd+(jm<7?(jm-1)*31:(jm-7)*30+186);
+ let gy=400*div(days,146097);days=mod(days,146097);
+ if(days>36524){gy+=100*div(--days,36524);days=mod(days,36524);if(days>=365)days++}
+ gy+=4*div(days,1461);days=mod(days,1461);
+ if(days>365){gy+=div(days-1,365);days=mod(days-1,365)}
+ let gd=days+1, sal_a=[0,31,(gy%4===0&&(gy%100!==0||gy%400===0))?29:28,31,30,31,30,31,31,30,31,30,31],gm=1;
+ while(gm<=12&&gd>sal_a[gm]){gd-=sal_a[gm];gm++}
+ return {gy,gm,gd};
 }
-function persianToday(){
- try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-arabext',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());}
- catch(e){return new Date().toLocaleString('fa-IR').replace(/\d/g,x=>'۰۱۲۳۴۵۶۷۸۹'[x]);}
+function gregorianToJalali(gy,gm,gd){
+ const f=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'});
+ const p={};f.formatToParts(new Date(Date.UTC(gy,gm-1,gd,12))).forEach(x=>{if(x.type!=='literal')p[x.type]=x.value});
+ return {jy:Number(p.year),jm:Number(p.month),jd:Number(p.day)};
 }
-const localDayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime();};
-function msg(id,t,k=''){let e=$(id);e.className='msg '+k;e.textContent=t;e.classList.remove('hidden');}
-function hide(id){$(id).classList.add('hidden')}
-function authMode(k){
- authKind=k;$('nameWrap').classList.toggle('hidden',k!=='signup');
- $('authTitle').textContent=k==='login'?'ورود به ساترا':'ایجاد حساب همکار';
- $('authButton').textContent=k==='login'?'ورود':'ثبت‌نام همکار';
- $('loginTab').className=k==='login'?'primary':'secondary';$('signupTab').className=k==='signup'?'primary':'secondary';hide('authMsg');
+function parseJalali(value){
+ const s=enNumber(value).trim().replace(/[.-]/g,'/');if(!s)return null;
+ const m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)throw Error('تاریخ را به‌شکل ۱۴۰۵/۰۹/۰۵ وارد کن.');
+ const jy=+m[1],jm=+m[2],jd=+m[3];if(jm<1||jm>12||jd<1||jd>(jm<=6?31:jm<=11?30:30))throw Error('روز یا ماه شمسی معتبر نیست.');
+ const g=jalaliToGregorian(jy,jm,jd),check=gregorianToJalali(g.gy,g.gm,g.gd);
+ if(check.jy!==jy||check.jm!==jm||check.jd!==jd)throw Error('این تاریخ شمسی معتبر نیست.');
+ return `${g.gy}-${String(g.gm).padStart(2,'0')}-${String(g.gd).padStart(2,'0')}`;
 }
-function status(s){return ({open:'باز',completed:'بسته‌شده',waiting:'در انتظار'})[s]||s||'—'}
-function statusBadge(s){return `<span class="tag ${s==='completed'?'tag-done':'tag-open'}">${status(s)}</span>`}
+function gregorianDateToJalali(iso){
+ if(!iso)return '—';const a=String(iso).slice(0,10).split('-').map(Number);if(a.length!==3||!a[0])return '—';
+ const j=gregorianToJalali(a[0],a[1],a[2]);return faNumber(`${j.jy}/${String(j.jm).padStart(2,'0')}/${String(j.jd).padStart(2,'0')}`);
+}
+function formatDateTime(value){
+ if(!value)return '—';const d=new Date(value);if(Number.isNaN(d.getTime()))return '—';
+ return new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-arabext',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
+}
+function formatDateOnly(value){return value?gregorianDateToJalali(value):'—'}
+function persianToday(){return new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-arabext',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date())}
+function todayIso(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function localIsoToTimestamp(iso,time='12:00'){return iso?new Date(`${iso}T${time}:00`).toISOString():null}
+function isoDateFromTimestamp(v){if(!v)return '';const d=new Date(v);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function dateCmp(a,b){return String(a||'').slice(0,10).localeCompare(String(b||'').slice(0,10))}
+function msg(id,t,k=''){let e=$(id);e.className='msg '+k;e.textContent=t;e.classList.remove('hidden')}function hide(id){$(id).classList.add('hidden')}
+function authMode(k){authKind=k;$('nameWrap').classList.toggle('hidden',k!=='signup');$('authTitle').textContent=k==='login'?'ورود به ساترا':'ایجاد حساب همکار';$('authButton').textContent=k==='login'?'ورود':'ثبت‌نام همکار';$('loginTab').className=k==='login'?'primary':'secondary';$('signupTab').className=k==='signup'?'primary':'secondary';hide('authMsg')}
+function status(s){return ({open:'باز',completed:'بسته‌شده',waiting:'در انتظار'})[s]||s||'—'}function statusBadge(s){return `<span class="tag ${s==='completed'?'tag-done':s==='waiting'?'tag-pending':'tag-open'}">${status(s)}</span>`}
 function priority(s){return ({low:'کم',normal:'عادی',high:'مهم',urgent:'فوری'})[s]||s}
-function showPage(n){
- document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+n).classList.remove('hidden');
- document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===n));
- if(n==='home')renderHome();if(n==='jobs')renderJobs();if(n==='notes')renderNotes();if(n==='account'&&admin)loadPeople().catch(e=>msg('peopleMsg','خطا: '+e.message,'err'));
-}
+function showPage(n){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+n).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===n));if(n==='home')renderHome();if(n==='jobs')renderJobs();if(n==='notes')renderNotes();if(n==='activities')renderActivities();if(n==='account'&&admin)loadPeople().catch(e=>msg('peopleMsg','خطا: '+e.message,'err'))}
 function fatal(t){msg('authMsg',t,'err')}
-async function authenticate(){
- try{
-  if(!db)throw Error('اتصال به سرور آماده نیست. صفحه را دوباره بارگذاری کن.');
-  let email=$('email').value.trim(),password=$('password').value;if(!email||!password)throw Error('ایمیل و رمز عبور را وارد کن');
-  $('authButton').disabled=true;$('authButton').textContent='لطفاً صبر کن...';hide('authMsg');
-  if(authKind==='login'){
-   let {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await boot(data.user);
-  }else{
-   let name=$('fullName').value.trim();if(!name)throw Error('نام همکار را وارد کن');
-   let {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)throw error;
-   if(data.session)await boot(data.user);else msg('authMsg','ثبت‌نام انجام شد. اگر تأیید ایمیل فعال است، ایمیل را تأیید کن و سپس وارد شو.','ok');
-  }
- }catch(e){fatal('خطا: '+(e.message||String(e)))}
- finally{$('authButton').disabled=false;$('authButton').textContent=authKind==='login'?'ورود':'ثبت‌نام همکار'}
+async function authenticate(){try{if(!db)throw Error('اتصال به سرور آماده نیست. صفحه را دوباره بارگذاری کن.');let email=$('email').value.trim(),password=$('password').value;if(!email||!password)throw Error('ایمیل و رمز عبور را وارد کن');$('authButton').disabled=true;$('authButton').textContent='لطفاً صبر کن...';hide('authMsg');if(authKind==='login'){let {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await boot(data.user)}else{let name=$('fullName').value.trim();if(!name)throw Error('نام همکار را وارد کن');let {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)throw error;if(data.session)await boot(data.user);else msg('authMsg','ثبت‌نام انجام شد. اگر تأیید ایمیل فعال است، ایمیل را تأیید کن و سپس وارد شو.','ok')}}catch(e){fatal('خطا: '+(e.message||String(e)))}finally{$('authButton').disabled=false;$('authButton').textContent=authKind==='login'?'ورود':'ثبت‌نام همکار'}}
+async function boot(u){try{user=u;let {data:p,error}=await db.from('profiles').select('id,display_name,role').eq('id',u.id).maybeSingle();if(error)throw error;if(!p)throw Error('پروفایل این حساب ساخته نشده است.');me=p;admin=String(p.role||'').trim().toLowerCase()==='admin';$('authBox').classList.add('hidden');$('appBox').classList.remove('hidden');$('nav').classList.remove('hidden');$('userLabel').textContent=p.display_name||'';$('welcome').textContent='سلام '+(p.display_name||'');$('accountName').textContent='نام: '+(p.display_name||'');$('accountEmail').textContent='ایمیل: '+u.email;$('accountRole').textContent='نقش: '+(admin?'مدیر':'همکار');$('newJobCard').classList.toggle('hidden',!admin);$('adminUsersCard').classList.toggle('hidden',!admin);if(admin)await loadPeople();await refreshAll();showPage('home');updateNotificationStatus();startReminderChecks()}catch(e){fatal('آماده‌سازی حساب ناموفق بود: '+e.message)}}
+async function loadPeople(){if(!admin)return;let {data,error}=await db.from('profiles').select('id,display_name,role').order('display_name');if(error)throw error;people=data||[];$('jobAssignee').innerHTML=people.map(p=>`<option value="${p.id}">${esc(p.display_name||'همکار')}${p.id===user.id?' (خودم)':''}</option>`).join('');renderPeople()}
+function renderPeople(){if(!admin)return;$('peopleList').innerHTML=people.length?people.map(p=>{const isAdmin=String(p.role||'user').toLowerCase()==='admin';return `<div class="item"><b>${esc(p.display_name||'بدون نام')}</b><div class="muted">${p.id===user.id?'حساب خودم':'کاربر'}</div><p>نقش فعلی: ${isAdmin?'مدیر':'همکار'}</p><div class="actions">${p.id===user.id?'<span class="muted">تغییر نقش حساب خودتان از این بخش مجاز نیست.</span>':`<button class="${isAdmin?'secondary':'primary'}" data-role-user="${p.id}" data-new-role="${isAdmin?'coworker':'admin'}">${isAdmin?'تبدیل به همکار':'ارتقا به مدیر'}</button>`}</div></div>`}).join(''):'کاربری پیدا نشد.'}
+async function changeUserRole(id,role){if(!admin||id===user.id)return;const p=people.find(x=>x.id===id);if(!p)return;if(!confirm(`حساب «${p.display_name||'کاربر'}» ${role==='admin'?'به مدیر ارتقا داده شود':'به همکار تبدیل شود'}؟`))return;try{$('peopleMsg').textContent='در حال تغییر نقش...';const {error}=await db.rpc('admin_set_user_role',{p_user_id:id,p_role:role});if(error)throw error;await loadPeople();$('peopleMsg').className='msg ok';$('peopleMsg').textContent='نقش کاربر تغییر کرد.'}catch(e){msg('peopleMsg','تغییر نقش ناموفق: '+e.message,'err')}}
+async function logout(){await db.auth.signOut();user=null;$('appBox').classList.add('hidden');$('nav').classList.add('hidden');$('authBox').classList.remove('hidden')}
+async function refreshAll(){await Promise.all([loadJobs(),loadTasks(),loadActivities()]);renderHome()}
+async function loadJobs(){let q=db.from('commitments').select('*').order('created_at',{ascending:false});if(!admin)q=q.eq('assigned_to',user.id);let {data,error}=await q;if(error){$('jobList').textContent='خطا: '+error.message;return}jobs=data||[];renderJobs();renderHome()}
+async function createJob(){try{let title=$('jobTitle').value.trim(),assignee=$('jobAssignee').value;if(!title||!assignee)throw Error('عنوان و مسئول انجام را مشخص کن');let iso=$('jobDate').value?parseJalali($('jobDate').value):null;let date=localIsoToTimestamp(iso,'15:00');let {error}=await db.from('commitments').insert({created_by:user.id,assigned_to:assignee,title,description:$('jobDescription').value.trim(),priority:$('jobPriority').value,due_at:date,status:'open'});if(error)throw error;$('jobTitle').value='';$('jobDescription').value='';$('jobDate').value='';msg('jobMsg','تعهد ثبت شد','ok');await loadJobs()}catch(e){msg('jobMsg','ثبت ناموفق: '+e.message,'err')}}
+function dueClass(value){if(!value)return 'none';const d=isoDateFromTimestamp(value),t=todayIso();return d<t?'overdue':d===t?'today':'upcoming'}
+function getFilteredJobs(){const state=$('jobStatusFilter').value,due=$('jobDueFilter').value;return jobs.filter(j=>{if(state==='open'&&j.status==='completed')return false;if(state==='completed'&&j.status!=='completed')return false;return due==='all'||dueClass(j.due_at)===due})}
+function renderJobs(){const shown=getFilteredJobs();$('jobList').innerHTML=shown.length?shown.map(j=>`<div class="item"><b>${esc(j.title)}</b> ${statusBadge(j.status)} ${j.response_text&&j.review_status==='pending'?'<span class="tag tag-pending">گزارش در انتظار بررسی</span>':''}<p>${esc(j.description||'بدون شرح')}</p><small>سررسید: ${j.due_at?formatDateTime(j.due_at):'—'} | اولویت: ${priority(j.priority)}</small><div class="actions"><button class="primary" data-job="${j.id}">بازکردن و عملیات</button></div></div>`).join(''):'تعهدی با این فیلترها پیدا نشد.'}
+function openDetail(id){selectedJob=jobs.find(j=>j.id===id);if(!selectedJob)return;let j=selectedJob,own=j.assigned_to===user.id;let html=`<h2>${esc(j.title)}</h2><p>${esc(j.description||'بدون شرح')}</p><p>وضعیت: ${status(j.status)} | اولویت: ${priority(j.priority)}</p><p>سررسید: ${j.due_at?formatDateTime(j.due_at):'—'}</p>`;if(j.response_text)html+=`<b>گزارش انجام کار</b><p>${esc(j.response_text)}</p><p>وضعیت بررسی: ${j.review_status==='pending'?'در انتظار بررسی':j.review_status==='approved'?'تأیید شده':'رد شده'}</p>`;if(j.review_note)html+=`<p>نظر مدیر: ${esc(j.review_note)}</p>`;if(own&&j.status!=='completed')html+=`<label>گزارش انجام کار</label><textarea id="responseText">${esc(j.response_text||'')}</textarea><button id="sendResponseBtn" class="primary full">ارسال گزارش</button>`;if(admin&&j.response_text&&j.review_status==='pending')html+=`<label>توضیح مدیر</label><textarea id="managerNote"></textarea><div class="actions"><button id="approveBtn" class="success">تأیید و بستن</button><button id="rejectBtn" class="danger">رد و بازگرداندن</button></div>`;if(admin&&j.status==='completed')html+=`<button id="reopenBtn" class="secondary full">بازگشایی تعهد</button>`;if(admin)html+=`<button id="deleteJobBtn" class="danger full">حذف تعهد</button>`;$('detailBody').innerHTML=html;$('detailModal').classList.remove('hidden');if($('sendResponseBtn'))$('sendResponseBtn').onclick=sendResponse;if($('approveBtn'))$('approveBtn').onclick=()=>reviewJob('approved');if($('rejectBtn'))$('rejectBtn').onclick=()=>reviewJob('rejected');if($('reopenBtn'))$('reopenBtn').onclick=reopenJob;if($('deleteJobBtn'))$('deleteJobBtn').onclick=deleteCommitment}
+async function deleteCommitment(){if(!admin||!selectedJob)return;if(!confirm(`تعهد «${selectedJob.title||'این تعهد'}» برای همیشه حذف شود؟`))return;try{const {error}=await db.rpc('admin_delete_commitment',{p_commitment_id:selectedJob.id});if(error)throw error;$('detailModal').classList.add('hidden');selectedJob=null;await loadJobs();alert('تعهد حذف شد.')}catch(e){alert('حذف ناموفق: '+e.message)}}
+async function sendResponse(){try{let t=$('responseText').value.trim();if(!t)throw Error('گزارش را بنویس');let {error}=await db.rpc('submit_commitment_response',{p_commitment_id:selectedJob.id,p_response_text:t});if(error)throw error;$('detailModal').classList.add('hidden');await loadJobs();alert('گزارش ارسال شد')}catch(e){alert(e.message)}}
+async function reviewJob(decision){try{let {error}=await db.rpc('review_commitment_response',{p_commitment_id:selectedJob.id,p_decision:decision,p_note:$('managerNote').value.trim()});if(error)throw error;$('detailModal').classList.add('hidden');await loadJobs()}catch(e){alert(e.message)}}
+async function reopenJob(){try{let {error}=await db.from('commitments').update({status:'open',response_text:null,responded_at:null,review_status:'pending',reviewed_by:null,reviewed_at:null,review_note:null}).eq('id',selectedJob.id);if(error)throw error;$('detailModal').classList.add('hidden');await loadJobs()}catch(e){alert(e.message)}}
+async function loadTasks(){let {data,error}=await db.from('personal_tasks').select('*').eq('user_id',user.id).order('created_at',{ascending:false});if(error){$('noteList').textContent=error.message;return}tasks=data||[];renderNotes();renderHome()}
+function clearNote(){$('noteId').value='';$('noteTitle').value='';$('noteCategory').value='عمومی';$('noteContent').value='';$('noteStatus').value='open';$('noteDate').value='';$('noteReminder').value='';}
+async function saveNote(){try{let title=$('noteTitle').value.trim();if(!title)throw Error('عنوان را وارد کن');let dueIso=$('noteDate').value?parseJalali($('noteDate').value):null;let reminder=dueIso&&$('noteReminder').value?localIsoToTimestamp(dueIso,$('noteReminder').value):null;let obj={user_id:user.id,title,category:$('noteCategory').value.trim()||'عمومی',content:$('noteContent').value.trim(),status:$('noteStatus').value,due_at:dueIso?localIsoToTimestamp(dueIso,'23:59'):null,reminder_at:reminder,updated_at:new Date().toISOString()};let id=$('noteId').value,r=id?await db.from('personal_tasks').update(obj).eq('id',id).eq('user_id',user.id):await db.from('personal_tasks').insert(obj);if(r.error)throw r.error;clearNote();msg('noteMsg','یادداشت ذخیره شد','ok');await loadTasks()}catch(e){msg('noteMsg','ذخیره ناموفق: '+e.message,'err')}}
+function filteredNotes(){let q=$('noteSearch').value.trim().toLowerCase(),state=$('noteStateFilter').value,due=$('noteDueFilter').value,cat=$('noteCategoryFilter').value,sort=$('noteSort').value;let a=tasks.filter(n=>{let hay=[n.title,n.content,n.category].join(' ').toLowerCase();if(q&&!hay.includes(q))return false;if(state!=='all'&&n.status!==state)return false;if(cat!=='all'&&(n.category||'عمومی')!==cat)return false;if(due==='none'&&n.due_at)return false;if(due!=='all'&&due!=='none'&&dueClass(n.due_at)!==due)return false;return true});a.sort((x,y)=>sort==='oldest'?new Date(x.created_at)-new Date(y.created_at):sort==='due'?(new Date(x.due_at||'2999-12-31')-new Date(y.due_at||'2999-12-31')):sort==='reminder'?(new Date(y.reminder_at||0)-new Date(x.reminder_at||0)):(new Date(y.created_at)-new Date(x.created_at)));return a}
+function renderNotes(){let cats=[...new Set(tasks.map(n=>n.category||'عمومی'))].sort();let sel=$('noteCategoryFilter'),old=sel.value;sel.innerHTML='<option value="all">همه دسته‌ها</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');if(cats.includes(old))sel.value=old;let a=filteredNotes();$('noteList').innerHTML=a.length?a.map(n=>`<div class="item"><b>${esc(n.title)}</b> · ${esc(n.category||'عمومی')} ${statusBadge(n.status)}<p>${esc(n.content||'')}</p><small>${status(n.status)}${n.due_at?' · سررسید: '+formatDateTime(n.due_at):''}${n.reminder_at?' · یادآوری: '+formatDateTime(n.reminder_at):''}</small><div class="actions"><button data-edit="${n.id}" class="secondary">ویرایش</button><button data-del="${n.id}" class="danger">حذف</button></div></div>`).join(''):'یادداشتی با این شرایط پیدا نشد.'}
+function editNote(id){let n=tasks.find(x=>x.id===id);if(!n)return;$('noteId').value=n.id;$('noteTitle').value=n.title||'';$('noteCategory').value=n.category||'عمومی';$('noteContent').value=n.content||'';$('noteStatus').value=n.status||'open';$('noteDate').value=n.due_at?gregorianDateToJalali(isoDateFromTimestamp(n.due_at)):'';$('noteReminder').value=n.reminder_at?new Date(n.reminder_at).toTimeString().slice(0,5):'';showPage('notes');window.scrollTo(0,0)}
+async function deleteNote(id){if(!confirm('یادداشت حذف شود؟'))return;let {error}=await db.from('personal_tasks').delete().eq('id',id).eq('user_id',user.id);if(error)alert(error.message);else await loadTasks()}
+async function loadActivities(){let {data,error}=await db.from('daily_activities').select('*').eq('user_id',user.id).order('activity_date',{ascending:false}).order('start_time',{ascending:false});if(error){$('activityList').textContent='خطا در دریافت فعالیت‌ها: '+error.message;activities=[];return}activities=data||[];renderActivities();renderHome()}
+function durationMinutes(start,end){if(!start||!end)return null;let [sh,sm]=start.split(':').map(Number),[eh,em]=end.split(':').map(Number);let a=sh*60+sm,b=eh*60+em;if(b<a)b+=1440;return b-a}
+function durationText(m){if(m==null)return '—';return `${faNumber(Math.floor(m/60))} ساعت و ${faNumber(m%60)} دقیقه`}
+function updateActivityDuration(){let m=durationMinutes($('activityStart').value,$('activityEnd').value);$('activityDuration').textContent='مدت فعالیت: '+durationText(m)}
+function clearActivity(){$('activityId').value='';$('activityTitle').value='';$('activityCategory').value='جلسه';$('activityDate').value='';$('activityStart').value='';$('activityEnd').value='';$('activityNotes').value='';$('activityFormTitle').textContent='ثبت فعالیت روزانه';$('saveActivityBtn').textContent='ثبت فعالیت';updateActivityDuration()}
+async function saveActivity(){try{let title=$('activityTitle').value.trim(),date=parseJalali($('activityDate').value),start=$('activityStart').value,end=$('activityEnd').value;if(!title||!date||!start||!end)throw Error('عنوان، تاریخ، ساعت شروع و پایان الزامی است.');let mins=durationMinutes(start,end);if(!mins||mins<=0||mins>1440)throw Error('مدت فعالیت باید بیشتر از صفر و حداکثر ۲۴ ساعت باشد.');let obj={user_id:user.id,title,category:$('activityCategory').value,activity_date:date,start_time:start,end_time:end,notes:$('activityNotes').value.trim(),updated_at:new Date().toISOString()};let id=$('activityId').value,r=id?await db.from('daily_activities').update(obj).eq('id',id).eq('user_id',user.id):await db.from('daily_activities').insert(obj);if(r.error)throw r.error;clearActivity();msg('activityMsg','فعالیت ذخیره شد.','ok');await loadActivities()}catch(e){msg('activityMsg','ثبت فعالیت ناموفق: '+e.message,'err')}}
+function filteredActivities(){let q=$('activitySearch').value.trim().toLowerCase(),from=$('activityFrom').value?parseJalali($('activityFrom').value):'',to=$('activityTo').value?parseJalali($('activityTo').value):'',cat=$('activityCategoryFilter').value;return activities.filter(a=>{if(q&&![a.title,a.category,a.notes].join(' ').toLowerCase().includes(q))return false;if(from&&a.activity_date<from)return false;if(to&&a.activity_date>to)return false;if(cat!=='all'&&a.category!==cat)return false;return true})}
+function renderActivities(){let a;try{a=filteredActivities()}catch(e){$('activityList').textContent=e.message;return}let total=a.reduce((s,x)=>s+(durationMinutes(x.start_time,x.end_time)||0),0);$('activitySummary').innerHTML=`<div class="stat">تعداد فعالیت<strong>${faNumber(a.length)}</strong></div><div class="stat">مجموع زمان<strong>${durationText(total)}</strong></div>`;let groups={};a.forEach(x=>(groups[x.activity_date]??=[]).push(x));$('activityList').innerHTML=Object.keys(groups).length?Object.keys(groups).sort().reverse().map(day=>`<div class="item"><b>${formatDateOnly(day)}</b>${groups[day].sort((x,y)=>x.start_time.localeCompare(y.start_time)).map(x=>`<div class="item"><b>${esc(x.title)}</b> · ${esc(x.category)}<p>${faNumber(x.start_time.slice(0,5))} تا ${faNumber(x.end_time.slice(0,5))} · ${durationText(durationMinutes(x.start_time,x.end_time))}</p>${x.notes?`<p>${esc(x.notes)}</p>`:''}<div class="actions"><button class="secondary" data-activity-edit="${x.id}">ویرایش</button><button class="danger" data-activity-del="${x.id}">حذف</button></div></div>`).join('')}</div>`).join(''):'فعالیتی با این شرایط ثبت نشده است.'}
+function editActivity(id){let a=activities.find(x=>x.id===id);if(!a)return;$('activityId').value=a.id;$('activityTitle').value=a.title;$('activityCategory').value=a.category;$('activityDate').value=formatDateOnly(a.activity_date);$('activityStart').value=a.start_time.slice(0,5);$('activityEnd').value=a.end_time.slice(0,5);$('activityNotes').value=a.notes||'';$('activityFormTitle').textContent='ویرایش فعالیت';$('saveActivityBtn').textContent='ذخیره تغییرات';updateActivityDuration();showPage('activities');window.scrollTo(0,0)}
+async function deleteActivity(id){if(!confirm('این فعالیت حذف شود؟'))return;let {error}=await db.from('daily_activities').delete().eq('id',id).eq('user_id',user.id);if(error)alert(error.message);else await loadActivities()}
+async function loadXlsxLibrary(){if(window.XLSX)return true;const sources=['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'];for(const src of sources){try{let ok=await new Promise(resolve=>{let s=document.createElement('script');s.src=src;s.async=true;let t=setTimeout(()=>resolve(false),12000);s.onload=()=>{clearTimeout(t);resolve(!!window.XLSX)};s.onerror=()=>{clearTimeout(t);resolve(false)};document.head.appendChild(s)});if(ok)return true}catch(_){}}return false}
+function assigneeName(id){let p=people.find(x=>x.id===id);if(p)return p.display_name||'همکار';if(me&&me.id===id)return me.display_name||'من';return '—'}
+function excelDate(v){return v?formatDateTime(v):'—'}
+async function exportJobs(){try{if(!await loadXlsxLibrary())throw Error('کتابخانه Excel بارگذاری نشد.');let open=jobs.filter(j=>j.status!=='completed'),closed=jobs.filter(j=>j.status==='completed'),headers=['عنوان تعهد','شرح','مسئول انجام','اولویت','وضعیت','سررسید','تاریخ ثبت','گزارش انجام','وضعیت بررسی','نظر مدیر'];let rows=x=>[headers,...x.map(j=>[j.title||'',j.description||'',assigneeName(j.assigned_to),priority(j.priority),status(j.status),excelDate(j.due_at),excelDate(j.created_at),j.response_text||'',j.review_status||'',j.review_note||''])];let wb=XLSX.utils.book_new(),a=XLSX.utils.aoa_to_sheet(rows(open)),b=XLSX.utils.aoa_to_sheet(rows(closed));let summary=XLSX.utils.aoa_to_sheet([['گزارش ساترا','مقدار'],['تاریخ تهیه',formatDateTime(new Date())],['کل',jobs.length],['باز',open.length],['بسته',closed.length]]);[a,b,summary].forEach(w=>w['!views']=[{RTL:true}]);XLSX.utils.book_append_sheet(wb,a,'تعهدات باز');XLSX.utils.book_append_sheet(wb,b,'تعهدات بسته');XLSX.utils.book_append_sheet(wb,summary,'خلاصه');XLSX.writeFile(wb,'Satra-Commitments.xlsx');$('exportMsg').textContent='فایل آماده شد.'}catch(e){$('exportMsg').textContent='خروجی ناموفق: '+e.message}}
+async function exportNotes(filtered){try{if(!await loadXlsxLibrary())throw Error('کتابخانه Excel بارگذاری نشد.');let a=filtered?filteredNotes():tasks;let data=[['عنوان','دسته‌بندی','متن','وضعیت','سررسید شمسی','یادآوری','تاریخ ثبت'],...a.map(n=>[n.title,n.category,n.content,status(n.status),n.due_at?formatDateTime(n.due_at):'',n.reminder_at?formatDateTime(n.reminder_at):'',formatDateTime(n.created_at)])];let wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(data);ws['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,ws,'یادداشت‌ها');XLSX.writeFile(wb,filtered?'Satra-Filtered-Notes.xlsx':'Satra-Notes.xlsx')}catch(e){alert('خروجی یادداشت‌ها ناموفق: '+e.message)}}
+async function exportActivities(){try{let a=filteredActivities();if(!await loadXlsxLibrary())throw Error('کتابخانه Excel بارگذاری نشد.');let data=[['تاریخ شمسی','ساعت شروع','ساعت پایان','مدت','عنوان','دسته‌بندی','توضیح'],...a.map(x=>[formatDateOnly(x.activity_date),x.start_time.slice(0,5),x.end_time.slice(0,5),durationText(durationMinutes(x.start_time,x.end_time)),x.title,x.category,x.notes||''])];let wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(data);ws['!views']=[{RTL:true}];ws['!cols']=[{wch:16},{wch:12},{wch:12},{wch:20},{wch:32},{wch:18},{wch:40}];XLSX.utils.book_append_sheet(wb,ws,'فعالیت‌های روزانه');XLSX.writeFile(wb,'Satra-Daily-Activities.xlsx')}catch(e){alert('خروجی فعالیت‌ها ناموفق: '+e.message)}}
+function renderHome(){let done=jobs.filter(j=>j.status==='completed').length,pending=jobs.filter(j=>j.response_text&&j.review_status==='pending').length;$('today').textContent=persianToday();$('sTotal').textContent=faNumber(jobs.length);$('sOpen').textContent=faNumber(jobs.length-done);$('sDone').textContent=faNumber(done);$('sPending').textContent=faNumber(pending);$('homeJobs').innerHTML=jobs.slice(0,4).map(j=>`<div class="item">${esc(j.title)} ${statusBadge(j.status)} <button data-job="${j.id}">بازکردن</button></div>`).join('')||'تعهدی نیست';$('homeNotes').innerHTML=tasks.slice(0,4).map(n=>`<div class="item">${esc(n.title)}</div>`).join('')||'یادداشتی نیست';$('homeActivities').innerHTML=activities.slice(0,4).map(a=>`<div class="item">${esc(a.title)} · ${formatDateOnly(a.activity_date)} · ${faNumber(a.start_time.slice(0,5))} تا ${faNumber(a.end_time.slice(0,5))}</div>`).join('')||'فعالیتی نیست'}
+async function registerSatraServiceWorker(){
+ if(!('serviceWorker' in navigator))return;
+ try{await navigator.serviceWorker.register(new URL('./service-worker.js',location.href),{scope:'./'});}catch(e){console.warn('ثبت Service Worker انجام نشد:',e.message)}
 }
-async function boot(u){
- try{
-  user=u;let {data:p,error}=await db.from('profiles').select('id,display_name,role').eq('id',u.id).maybeSingle();
-  if(error)throw error;if(!p)throw Error('پروفایل این حساب ساخته نشده است.');
-  me=p;admin=String(p.role||'').trim().toLowerCase()==='admin';
-  $('authBox').classList.add('hidden');$('appBox').classList.remove('hidden');$('nav').classList.remove('hidden');
-  $('userLabel').textContent=p.display_name||'';$('welcome').textContent='سلام '+(p.display_name||'');
-  $('accountName').textContent='نام: '+(p.display_name||'');$('accountEmail').textContent='ایمیل: '+u.email;
-  $('accountRole').textContent='نقش: '+(admin?'مدیر':'همکار');$('newJobCard').classList.toggle('hidden',!admin);
-  $('adminUsersCard').classList.toggle('hidden',!admin);
-  if(admin)await loadPeople();await refreshAll();showPage('home');
- }catch(e){fatal('آماده‌سازی حساب ناموفق بود: '+e.message)}
-}
-async function loadPeople(){
- if(!admin)return;
- let {data,error}=await db.from('profiles').select('id,display_name,role').order('display_name');
- if(error)throw error;people=data||[];
- $('jobAssignee').innerHTML=people.map(p=>`<option value="${p.id}">${esc(p.display_name||'همکار')}${p.id===user.id?' (خودم)':''}</option>`).join('');
- renderPeople();
-}
-function renderPeople(){
- if(!admin)return;
- $('peopleList').innerHTML=people.length?people.map(p=>{
-  const role=String(p.role||'user').toLowerCase(),isAdmin=role==='admin';
-  return `<div class="item"><b>${esc(p.display_name||'بدون نام')}</b><div class="muted">${p.id===user.id?'حساب خودم':'کاربر'}</div><p>نقش فعلی: ${isAdmin?'مدیر':'همکار'}</p><div class="actions">${p.id===user.id?'<span class="muted">تغییر نقش حساب خودتان از این بخش مجاز نیست.</span>':`<button class="${isAdmin?'secondary':'primary'}" data-role-user="${p.id}" data-new-role="${isAdmin?'coworker':'admin'}">${isAdmin?'تبدیل به همکار':'ارتقا به مدیر'}</button>`}</div></div>`;
- }).join(''):'کاربری پیدا نشد.';
-}
-async function changeUserRole(id,role){
- if(!admin||id===user.id)return;
- const person=people.find(p=>p.id===id);if(!person)return;
- const action=role==='admin'?'به مدیر ارتقا داده شود':'به همکار تبدیل شود';
- if(!confirm(`حساب «${person.display_name||'کاربر'}» ${action}؟`))return;
- try{
-  $('peopleMsg').textContent='در حال تغییر نقش...';
-  const {error}=await db.rpc('admin_set_user_role',{p_user_id:id,p_role:role});
-  if(error)throw error;
-  await loadPeople();$('peopleMsg').className='msg ok';$('peopleMsg').textContent='نقش کاربر تغییر کرد.';
- }catch(e){msg('peopleMsg','تغییر نقش ناموفق: '+e.message,'err')}
-}
-async function logout(){
- await db.auth.signOut();user=null;$('appBox').classList.add('hidden');$('nav').classList.add('hidden');$('authBox').classList.remove('hidden');
-}
-async function refreshAll(){await loadJobs();await loadTasks();renderHome()}
-async function loadJobs(){
- let q=db.from('commitments').select('*').order('created_at',{ascending:false});if(!admin)q=q.eq('assigned_to',user.id);
- let {data,error}=await q;if(error){$('jobList').textContent='خطا: '+error.message;return}
- jobs=data||[];renderJobs();renderHome();
-}
-async function createJob(){
- try{
-  let title=$('jobTitle').value.trim(),assignee=$('jobAssignee').value;if(!title||!assignee)throw Error('عنوان و مسئول انجام را مشخص کن');
-  let date=$('jobDate').value?new Date($('jobDate').value+'T15:00:00').toISOString():null;
-  let {error}=await db.from('commitments').insert({created_by:user.id,assigned_to:assignee,title,description:$('jobDescription').value.trim(),priority:$('jobPriority').value,due_at:date,status:'open'});
-  if(error)throw error;$('jobTitle').value='';$('jobDescription').value='';$('jobDate').value='';msg('jobMsg','تعهد ثبت شد','ok');await loadJobs();
- }catch(e){msg('jobMsg','ثبت ناموفق: '+e.message,'err')}
-}
-function getFilteredJobs(){
- const state=$('jobStatusFilter').value,due=$('jobDueFilter').value,today=localDayStart(),tomorrow=today+86400000;
- return jobs.filter(j=>{
-  if(state==='open'&&j.status==='completed')return false;if(state==='completed'&&j.status!=='completed')return false;
-  if(due==='none'&&j.due_at)return false;
-  if(due!=='all'&&due!=='none'){
-   if(!j.due_at)return false;const t=new Date(j.due_at).getTime();
-   if(due==='overdue'&&!(t<today))return false;if(due==='today'&&!(t>=today&&t<tomorrow))return false;if(due==='upcoming'&&!(t>=tomorrow))return false;
-  }return true;
- });
-}
-function renderJobs(){
- const shown=getFilteredJobs();
- $('jobList').innerHTML=shown.length?shown.map(j=>`<div class="item"><b>${esc(j.title)}</b> ${statusBadge(j.status)} ${j.response_text&&j.review_status==='pending'?'<span class="tag tag-pending">گزارش در انتظار بررسی</span>':''}<p>${esc(j.description||'بدون شرح')}</p><small>سررسید: ${persianDateTime(j.due_at)} | اولویت: ${priority(j.priority)}</small><div class="actions"><button class="primary" data-job="${j.id}">بازکردن و عملیات</button></div></div>`).join(''):'تعهدی با این فیلترها پیدا نشد.';
-}
-function openDetail(id){
- selectedJob=jobs.find(j=>j.id===id);if(!selectedJob)return;
- let j=selectedJob,own=j.assigned_to===user.id;
- let html=`<h2>${esc(j.title)}</h2><p>${esc(j.description||'بدون شرح')}</p><p>وضعیت: ${status(j.status)} | اولویت: ${priority(j.priority)}</p><p>سررسید: ${persianDateTime(j.due_at)}</p>`;
- if(j.response_text)html+=`<b>گزارش انجام کار</b><p>${esc(j.response_text)}</p><p>وضعیت بررسی: ${j.review_status==='pending'?'در انتظار بررسی':j.review_status==='approved'?'تأیید شده':'رد شده'}</p>`;
- if(j.review_note)html+=`<p>نظر مدیر: ${esc(j.review_note)}</p>`;
- if(own&&j.status!=='completed')html+=`<label>گزارش انجام کار</label><textarea id="responseText">${esc(j.response_text||'')}</textarea><button id="sendResponseBtn" class="primary full">ارسال گزارش</button>`;
- if(admin&&j.response_text&&j.review_status==='pending')html+=`<label>توضیح مدیر</label><textarea id="managerNote"></textarea><div class="actions"><button id="approveBtn" class="success">تأیید و بستن</button><button id="rejectBtn" class="danger">رد و بازگرداندن</button></div>`;
- if(admin&&j.status==='completed')html+=`<button id="reopenBtn" class="secondary full">بازگشایی تعهد</button>`;
- if(admin)html+=`<button id="deleteJobBtn" class="danger full">حذف تعهد</button>`;
- $('detailBody').innerHTML=html;$('detailModal').classList.remove('hidden');
- if($('sendResponseBtn'))$('sendResponseBtn').onclick=sendResponse;
- if($('approveBtn'))$('approveBtn').onclick=()=>reviewJob('approved');if($('rejectBtn'))$('rejectBtn').onclick=()=>reviewJob('rejected');
- if($('reopenBtn'))$('reopenBtn').onclick=reopenJob;if($('deleteJobBtn'))$('deleteJobBtn').onclick=deleteCommitment;
-}
-async function deleteCommitment(){
- if(!admin||!selectedJob)return;
- const title=selectedJob.title||'این تعهد';
- if(!confirm(`تعهد «${title}» برای همیشه حذف شود؟ این عملیات قابل بازگشت نیست.`))return;
- try{
-  const {error}=await db.rpc('admin_delete_commitment',{p_commitment_id:selectedJob.id});
-  if(error)throw error;$('detailModal').classList.add('hidden');selectedJob=null;await loadJobs();alert('تعهد حذف شد.');
- }catch(e){alert('حذف ناموفق: '+e.message)}
-}
-async function sendResponse(){
- try{let t=$('responseText').value.trim();if(!t)throw Error('گزارش را بنویس');
-  let {error}=await db.rpc('submit_commitment_response',{p_commitment_id:selectedJob.id,p_response_text:t});if(error)throw error;
-  $('detailModal').classList.add('hidden');await loadJobs();alert('گزارش ارسال شد');
- }catch(e){alert(e.message)}
-}
-async function reviewJob(decision){
- try{let {error}=await db.rpc('review_commitment_response',{p_commitment_id:selectedJob.id,p_decision:decision,p_note:$('managerNote').value.trim()});if(error)throw error;
-  $('detailModal').classList.add('hidden');await loadJobs();
- }catch(e){alert(e.message)}
-}
-async function reopenJob(){
- try{let {error}=await db.from('commitments').update({status:'open',response_text:null,responded_at:null,review_status:'pending',reviewed_by:null,reviewed_at:null,review_note:null}).eq('id',selectedJob.id);
-  if(error)throw error;$('detailModal').classList.add('hidden');await loadJobs();
- }catch(e){alert(e.message)}
-}
-async function loadTasks(){
- let {data,error}=await db.from('personal_tasks').select('*').eq('user_id',user.id).order('created_at',{ascending:false});
- if(error){$('noteList').textContent=error.message;return}tasks=data||[];renderNotes();renderHome();
-}
-function clearNote(){$('noteId').value='';$('noteTitle').value='';$('noteCategory').value='عمومی';$('noteContent').value='';$('noteStatus').value='open';$('noteDate').value=''}
-async function saveNote(){
- try{
-  let title=$('noteTitle').value.trim();if(!title)throw Error('عنوان را وارد کن');
-  let due=$('noteDate').value?new Date($('noteDate').value+'T23:59:00').toISOString():null;
-  let obj={user_id:user.id,title,category:$('noteCategory').value.trim()||'عمومی',content:$('noteContent').value.trim(),status:$('noteStatus').value,due_at:due,updated_at:new Date().toISOString()};
-  let id=$('noteId').value,r=id?await db.from('personal_tasks').update(obj).eq('id',id).eq('user_id',user.id):await db.from('personal_tasks').insert(obj);
-  if(r.error)throw r.error;clearNote();msg('noteMsg','یادداشت ذخیره شد','ok');await loadTasks();
- }catch(e){msg('noteMsg','ذخیره ناموفق: '+e.message,'err')}
-}
-function renderNotes(){
- $('noteList').innerHTML=tasks.length?tasks.map(n=>`<div class="item"><b>${esc(n.title)}</b> · ${esc(n.category||'عمومی')}<p>${esc(n.content||'')}</p><small>${status(n.status)}${n.due_at?' · سررسید: '+persianDateTime(n.due_at):''}</small><div class="actions"><button data-edit="${n.id}" class="secondary">ویرایش</button><button data-del="${n.id}" class="danger">حذف</button></div></div>`).join(''):'یادداشتی ثبت نشده است.';
-}
-function editNote(id){
- let n=tasks.find(x=>x.id===id);if(!n)return;$('noteId').value=n.id;$('noteTitle').value=n.title||'';$('noteCategory').value=n.category||'عمومی';
- $('noteContent').value=n.content||'';$('noteStatus').value=n.status||'open';$('noteDate').value=n.due_at?new Date(n.due_at).toISOString().slice(0,10):'';showPage('notes');window.scrollTo(0,0);
-}
-async function deleteNote(id){
- if(!confirm('یادداشت حذف شود؟'))return;let {error}=await db.from('personal_tasks').delete().eq('id',id).eq('user_id',user.id);if(error)alert(error.message);else await loadTasks();
-}
-function renderHome(){
- let done=jobs.filter(j=>j.status==='completed').length,pending=jobs.filter(j=>j.response_text&&j.review_status==='pending').length;
- $('today').textContent=persianToday();$('sTotal').textContent=faNumber(jobs.length);$('sOpen').textContent=faNumber(jobs.length-done);$('sDone').textContent=faNumber(done);$('sPending').textContent=faNumber(pending);
- $('homeJobs').innerHTML=jobs.slice(0,4).map(j=>`<div class="item">${esc(j.title)} ${statusBadge(j.status)} <button data-job="${j.id}">بازکردن</button></div>`).join('')||'تعهدی نیست';
- $('homeNotes').innerHTML=tasks.slice(0,4).map(n=>`<div class="item">${esc(n.title)}</div>`).join('')||'یادداشتی نیست';
-}
-function assigneeName(id){const p=people.find(x=>x.id===id);if(p)return p.display_name||'همکار';if(me&&me.id===id)return me.display_name||'من';return '—'}
-function excelDate(value){return value?persianDateTime(value):'—'}
-async function loadXlsxLibrary(){
- if(window.XLSX)return true;
- const sources=['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'];
- for(const src of sources){try{const ok=await new Promise(resolve=>{const s=document.createElement('script');s.src=src;s.async=true;const timer=setTimeout(()=>resolve(false),12000);s.onload=()=>{clearTimeout(timer);resolve(!!window.XLSX)};s.onerror=()=>{clearTimeout(timer);resolve(false)};document.head.appendChild(s)});if(ok)return true}catch(_){}}
- return false;
-}
-async function exportExcel(){
- const btn=$('exportExcelBtn');
- try{
-  btn.disabled=true;$('exportMsg').textContent='در حال آماده‌سازی فایل Excel...';const ready=await loadXlsxLibrary();
-  if(!ready)throw Error('کتابخانه Excel بارگذاری نشد؛ اتصال اینترنت به CDN را بررسی کن.');
-  const openJobs=jobs.filter(j=>j.status!=='completed'),closedJobs=jobs.filter(j=>j.status==='completed');
-  const headers=['عنوان تعهد','شرح','مسئول انجام','اولویت','وضعیت','تاریخ و ساعت سررسید','تاریخ ثبت','گزارش انجام','وضعیت بررسی','نظر مدیر'];
-  const rowsFor=list=>[headers,...list.map(j=>[j.title||'',j.description||'',assigneeName(j.assigned_to),priority(j.priority),status(j.status),excelDate(j.due_at),excelDate(j.created_at),j.response_text||'',j.review_status==='pending'?'در انتظار بررسی':j.review_status==='approved'?'تأیید شده':j.review_status==='rejected'?'رد شده':'—',j.review_note||''])];
-  const wb=XLSX.utils.book_new(),wsOpen=XLSX.utils.aoa_to_sheet(rowsFor(openJobs)),wsClosed=XLSX.utils.aoa_to_sheet(rowsFor(closedJobs));
-  const today=localDayStart(),overdue=jobs.filter(j=>j.status!=='completed'&&j.due_at&&new Date(j.due_at).getTime()<today).length;
-  const summary=[['گزارش خلاصه ساترا','مقدار'],['تاریخ تهیه گزارش',persianDateTime(new Date().toISOString())],['نام کاربر',me?.display_name||''],['نقش',admin?'مدیر':'همکار'],['کل تعهدات',jobs.length],['تعهدات باز',openJobs.length],['تعهدات بسته‌شده',closedJobs.length],['در انتظار بررسی',jobs.filter(j=>j.response_text&&j.review_status==='pending').length],['تعهدات دارای سررسید گذشته',overdue]];
-  const wsSummary=XLSX.utils.aoa_to_sheet(summary);
-  for(const ws of [wsOpen,wsClosed,wsSummary])ws['!views']=[{RTL:true}];
-  wsOpen['!cols']=[{wch:28},{wch:42},{wch:22},{wch:12},{wch:16},{wch:23},{wch:23},{wch:42},{wch:18},{wch:35}];wsClosed['!cols']=wsOpen['!cols'];wsSummary['!cols']=[{wch:34},{wch:28}];
-  XLSX.utils.book_append_sheet(wb,wsOpen,'تعهدات باز');XLSX.utils.book_append_sheet(wb,wsClosed,'تعهدات بسته');XLSX.utils.book_append_sheet(wb,wsSummary,'خلاصه آماری');
-  const stamp=new Intl.DateTimeFormat('en-CA-u-ca-gregory').format(new Date()).replaceAll('/','-');XLSX.writeFile(wb,'Satra-Commitments-'+stamp+'.xlsx');$('exportMsg').textContent='فایل Excel آماده شد.';
- }catch(e){$('exportMsg').textContent='خروجی ناموفق: '+(e.message||String(e))}
- finally{btn.disabled=false}
-}
-function loadSupabaseLibrary(){
- return new Promise(resolve=>{
-  if(window.supabase&&window.supabase.createClient){resolve(true);return}
-  const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2'];let i=0;
-  const next=()=>{if(window.supabase&&window.supabase.createClient){resolve(true);return}if(i>=sources.length){resolve(false);return}
-   const script=document.createElement('script');script.src=sources[i++];script.async=true;let finished=false;
-   const fallback=()=>{if(finished)return;finished=true;clearTimeout(timer);next()};const timer=setTimeout(fallback,12000);
-   script.onload=()=>{if(finished)return;finished=true;clearTimeout(timer);if(window.supabase&&window.supabase.createClient)resolve(true);else next()};
-   script.onerror=fallback;document.head.appendChild(script);
-  };next();
- });
-}
+function updateNotificationStatus(){if(!('Notification'in window)){$('notificationStatus').textContent='این مرورگر از اعلان پشتیبانی نمی‌کند.';return}$('notificationStatus').textContent=Notification.permission==='granted'?'مجوز اعلان این مرورگر فعال است.':Notification.permission==='denied'?'مجوز اعلان مسدود شده است؛ از تنظیمات مرورگر آن را تغییر بده.':'برای دریافت اعلان هنگام بازبودن برنامه، مجوز بده.'}
+async function enableNotifications(){if(!('Notification'in window)){alert('مرورگر از اعلان پشتیبانی نمی‌کند.');return}try{let p=await Notification.requestPermission();updateNotificationStatus();if(p==='granted'){notify('اعلان‌های ساترا فعال شد','اعلان‌های این دستگاه با بازبودن برنامه نمایش داده می‌شوند.','satra-welcome');alert('مجوز اعلان فعال شد. برای اعلان هنگام بسته‌بودن برنامه، راه‌اندازی Push سمت سرور و APK هنوز لازم است.')}}catch(e){alert('فعال‌سازی اعلان ناموفق: '+e.message)}}
+function notify(title,body,tag){if(!('Notification'in window)||Notification.permission!=='granted')return;try{new Notification(title,{body,tag,icon:'',silent:false})}catch(e){}}
+let reminderTimer=null,notifiedKeys=new Set();
+function startReminderChecks(){if(reminderTimer)clearInterval(reminderTimer);checkReminders();reminderTimer=setInterval(checkReminders,60000)}
+function checkReminders(){if(!user||!('Notification'in window)||Notification.permission!=='granted')return;let now=Date.now();for(const n of tasks){if(n.reminder_at&&n.status!=='completed'){let t=new Date(n.reminder_at).getTime(),key='note-'+n.id+'-'+n.reminder_at;if(t<=now&&t>now-86400000&&!notifiedKeys.has(key)){notify('یادآوری یادداشت: '+n.title,n.content||'زمان یادآوری این یادداشت رسیده است.',key);notifiedKeys.add(key)}}}for(const j of jobs){if(j.due_at&&j.status!=='completed'){let t=new Date(j.due_at).getTime(),key='job-'+j.id+'-'+j.due_at;if(t<=now&&t>now-86400000&&!notifiedKeys.has(key)){notify('سررسید تعهد: '+j.title,'زمان سررسید این تعهد رسیده است.',key);notifiedKeys.add(key)}}}}
+function loadSupabaseLibrary(){return new Promise(resolve=>{if(window.supabase&&window.supabase.createClient){resolve(true);return}const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2'];let i=0;const next=()=>{if(window.supabase&&window.supabase.createClient){resolve(true);return}if(i>=sources.length){resolve(false);return}const s=document.createElement('script');s.src=sources[i++];s.async=true;let finished=false;const fallback=()=>{if(finished)return;finished=true;clearTimeout(timer);next()};const timer=setTimeout(fallback,12000);s.onload=()=>{if(finished)return;finished=true;clearTimeout(timer);if(window.supabase&&window.supabase.createClient)resolve(true);else next()};s.onerror=fallback;document.head.appendChild(s)};next()})}
 async function init(){
- $('loginTab').onclick=()=>authMode('login');$('signupTab').onclick=()=>authMode('signup');$('authButton').onclick=authenticate;
- $('createJobBtn').onclick=createJob;$('refreshBtn').onclick=()=>refreshAll().catch(e=>alert(e.message));
- $('jobStatusFilter').onchange=renderJobs;$('jobDueFilter').onchange=renderJobs;$('exportExcelBtn').onclick=exportExcel;
+ registerSatraServiceWorker();
+ $('loginTab').onclick=()=>authMode('login');$('signupTab').onclick=()=>authMode('signup');$('authButton').onclick=authenticate;$('createJobBtn').onclick=createJob;$('refreshBtn').onclick=()=>refreshAll().catch(e=>alert(e.message));
+ $('jobStatusFilter').onchange=renderJobs;$('jobDueFilter').onchange=renderJobs;$('exportExcelBtn').onclick=exportJobs;
  $('saveNoteBtn').onclick=saveNote;$('clearNoteBtn').onclick=clearNote;$('logoutBtn').onclick=logout;$('closeDetailBtn').onclick=()=>$('detailModal').classList.add('hidden');
+ ['noteSearch','noteStateFilter','noteDueFilter','noteCategoryFilter','noteSort'].forEach(id=>$(id).addEventListener(id==='noteSearch'?'input':'change',renderNotes));
+ $('exportNotesBtn').onclick=()=>exportNotes(false);$('exportFilteredNotesBtn').onclick=()=>exportNotes(true);
+ $('saveActivityBtn').onclick=saveActivity;$('clearActivityBtn').onclick=clearActivity;$('exportActivitiesBtn').onclick=exportActivities;
+ ['activityStart','activityEnd'].forEach(id=>$(id).onchange=updateActivityDuration);
+ ['activitySearch','activityFrom','activityTo','activityCategoryFilter'].forEach(id=>$(id).addEventListener(id==='activitySearch'?'input':'change',renderActivities));
+ $('enableNotificationsBtn').onclick=enableNotifications;
  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
- document.addEventListener('click',e=>{
-  let j=e.target.closest('[data-job]');if(j){openDetail(j.dataset.job);return}
-  let a=e.target.closest('[data-edit]');if(a){editNote(a.dataset.edit);return}
-  let d=e.target.closest('[data-del]');if(d){deleteNote(d.dataset.del);return}
-  let r=e.target.closest('[data-role-user]');if(r)changeUserRole(r.dataset.roleUser,r.dataset.newRole);
- });
- const libraryReady=await loadSupabaseLibrary();if(!libraryReady){fatal('کتابخانه اتصال از دو منبع دریافت نشد. اینترنت یا دسترسی به CDNها را بررسی کن.');return}
- try{const checkedUrl=new window.URL(SUPABASE_URL).toString();db=window.supabase.createClient(checkedUrl,KEY)}
- catch(e){fatal('خطای ساخت اتصال: '+e.message+' | آدرس: '+SUPABASE_URL);return}
+ document.addEventListener('click',e=>{let j=e.target.closest('[data-job]');if(j){openDetail(j.dataset.job);return}let a=e.target.closest('[data-edit]');if(a){editNote(a.dataset.edit);return}let d=e.target.closest('[data-del]');if(d){deleteNote(d.dataset.del);return}let r=e.target.closest('[data-role-user]');if(r){changeUserRole(r.dataset.roleUser,r.dataset.newRole);return}let ae=e.target.closest('[data-activity-edit]');if(ae){editActivity(ae.dataset.activityEdit);return}let ad=e.target.closest('[data-activity-del]');if(ad)deleteActivity(ad.dataset.activityDel)});
+ document.querySelectorAll('.jalali').forEach(el=>el.addEventListener('blur',()=>{if(!el.value.trim())return;try{let iso=parseJalali(el.value);el.value=gregorianDateToJalali(iso)}catch(e){el.setCustomValidity(e.message);el.reportValidity();el.setCustomValidity('')}}));
+ const ready=await loadSupabaseLibrary();if(!ready){fatal('کتابخانه اتصال دریافت نشد. اینترنت یا دسترسی به CDN را بررسی کن.');return}try{db=window.supabase.createClient(new URL(SUPABASE_URL).toString(),KEY)}catch(e){fatal('خطای ساخت اتصال: '+e.message);return}
  db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){$('appBox').classList.add('hidden');$('nav').classList.add('hidden');$('authBox').classList.remove('hidden')}});
  db.auth.getSession().then(({data,error})=>{if(error)fatal(error.message);else if(data.session)boot(data.session.user)}).catch(e=>fatal(e.message));
 }
-window.addEventListener('error',e=>{try{fatal('خطای برنامه: '+e.message)}catch(_){}});
-window.addEventListener('unhandledrejection',e=>{try{fatal('خطای ارتباط: '+(e.reason?.message||String(e.reason)))}catch(_){}});
+window.addEventListener('error',e=>{try{fatal('خطای برنامه: '+e.message)}catch(_){}});window.addEventListener('unhandledrejection',e=>{try{fatal('خطای ارتباط: '+(e.reason?.message||String(e.reason)))}catch(_){}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-</script>
-</body>
-</html>
+</script></body></html>
