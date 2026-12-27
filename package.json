@@ -1,0 +1,17 @@
+{
+  "name": "satra-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android wrapper for the Satra web application",
+  "scripts": {
+    "build": "node scripts/prepare-web.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/push-notifications": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
