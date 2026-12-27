@@ -19,11 +19,7 @@ create or replace function public.satra_list_team_members()
 returns table(id uuid, display_name text, role text)
 language sql stable security definer
 set search_path = public
-as $
-  select p.id, p.display_name, p.role
-  from public.profiles p
-  order by p.display_name;
-$;
+as 'select p.id, p.display_name, p.role from public.profiles p order by p.display_name';
 revoke all on function public.satra_list_team_members() from public;
 grant execute on function public.satra_list_team_members() to authenticated;
 
