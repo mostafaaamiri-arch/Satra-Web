@@ -24,7 +24,8 @@ as $
   from public.profiles p
   order by p.display_name;
 $;
-revoke all on function public.satra_list_team_members() from public;\ngrant execute on function public.satra_list_team_members() to authenticated;
+revoke all on function public.satra_list_team_members() from public;
+grant execute on function public.satra_list_team_members() to authenticated;
 
 create table if not exists public.team_messages (
   id uuid primary key default gen_random_uuid(),
