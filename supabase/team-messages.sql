@@ -14,10 +14,17 @@ as $$
   );
 $$;
 
--- Authenticated team members may see the small public directory fields used by recipient selection.
-drop policy if exists "satra authenticated profile directory" on public.profiles;
-create policy "satra authenticated profile directory" on public.profiles
-for select to authenticated using (true);
+-- Return only the directory fields required by the recipient picker.
+create or replace function public.satra_list_team_members()
+returns table(id uuid, display_name text, role text)
+language sql stable security definer
+set search_path = public
+as $
+  select p.id, p.display_name, p.role
+  from public.profiles p
+  order by p.display_name;
+$;
+grant execute on function public.satra_list_team_members() to authenticated;
 
 create table if not exists public.team_messages (
   id uuid primary key default gen_random_uuid(),
