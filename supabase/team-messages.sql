@@ -14,6 +14,11 @@ as $$
   );
 $$;
 
+-- Authenticated team members may see the small public directory fields used by recipient selection.
+drop policy if exists "satra authenticated profile directory" on public.profiles;
+create policy "satra authenticated profile directory" on public.profiles
+for select to authenticated using (true);
+
 create table if not exists public.team_messages (
   id uuid primary key default gen_random_uuid(),
   sender_id uuid not null references public.profiles(id) on delete cascade,
