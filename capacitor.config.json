@@ -1,0 +1,6 @@
+{
+  "appId": "ir.satra.app",
+  "appName": "ساترا",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
